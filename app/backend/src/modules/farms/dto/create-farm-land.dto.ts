@@ -1,4 +1,6 @@
-import { ArrayMaxSize, ArrayMinSize, IsArray, IsLatitude, IsLongitude, IsNumber, IsOptional, IsPositive, IsString, MaxLength, MinLength } from 'class-validator';
+import { Type } from 'class-transformer';
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsLatitude, IsLongitude, IsNumber, IsOptional, IsPositive, IsString, MaxLength, MinLength, ValidateNested } from 'class-validator';
+import { CropDetailDto } from './crop-detail.dto';
 
 export class CreateFarmLandDto {
   @IsString()
@@ -19,6 +21,14 @@ export class CreateFarmLandDto {
   @IsString({ each: true })
   @MaxLength(60, { each: true })
   primaryCrops!: string[];
+
+  // Variety and planting details, for any of the crops above.
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(50)
+  @ValidateNested({ each: true })
+  @Type(() => CropDetailDto)
+  cropDetails?: CropDetailDto[];
 
   // Optional GPS pin from the browser's Geolocation API — either both are
   // present or neither is; there's no case for one without the other.

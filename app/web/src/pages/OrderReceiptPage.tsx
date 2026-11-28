@@ -52,10 +52,10 @@ export function OrderReceiptPage() {
             <div>
               <img className="receipt-logo" src="/logo-160.webp" width="48" height="48" alt="" />
               <strong className="receipt-brand">
-                {strings.brand.en} · {strings.brandGroup.en}
+                {strings.brand.en}
               </strong>
               <div className="meta">
-                {strings.brand.te} · {strings.brandGroup.te}
+                {strings.brand.te}
               </div>
             </div>
             <div className="receipt-meta">

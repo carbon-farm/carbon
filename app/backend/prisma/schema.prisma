@@ -219,6 +219,9 @@ model FarmLand {
   // When each crop was put on this parcel: lower-cased crop name -> ISO time. Keeps "how old is
   // the crop" answerable; parcels made before this was kept fall back to their own createdAt.
   cropAddedAt   Json?
+  // What the farmer says about each crop, all optional: lower-cased crop name ->
+  // { variety?, status?: PLANTED | PLANNED, date?: YYYY-MM-DD (planted on / planned for) }
+  cropDetails   Json?
   latitude      Float? // optional GPS pin, captured via the browser's Geolocation
   longitude     Float? // API — easier for a farmer standing in the field than typing an address
   // Set when a farmer "deletes" a parcel that has cases or soil samples: hidden from their lists

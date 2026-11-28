@@ -1,12 +1,41 @@
-import { ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
 import { bi } from '../../common/i18n';
 import { CreateFarmLandDto } from './dto/create-farm-land.dto';
+import { CropDetailDto } from './dto/crop-detail.dto';
 import { UpdateFarmLandDto } from './dto/update-farm-land.dto';
 
 // lower-cased, trimmed crop name: the key crops are dated under
 const cropKey = (name: string) => name.trim().toLowerCase();
+
+const DAY_MS = 86_400_000;
+
+// The list the app sends -> what is stored: only crops that are on the parcel, only entries that
+// say something, and a date only together with "planted" or "planning" (otherwise it means nothing).
+function storedCropDetails(list: CropDetailDto[], crops: string[], now: Date) {
+  const onParcel = new Set(crops.map(cropKey));
+  // one day of slack: the farmer's "today" can be ahead of the server's
+  const latestPlanted = new Date(now.getTime() + DAY_MS).toISOString().slice(0, 10);
+  const entries: [string, Record<string, string>][] = [];
+  for (const item of list) {
+    const key = cropKey(item.crop);
+    if (!onParcel.has(key)) continue;
+    const variety = item.variety?.trim();
+    if (item.status === 'PLANTED' && item.date && item.date > latestPlanted) {
+      throw new BadRequestException(
+        bi('The planting date of a planted crop cannot be in the future', 'ఇప్పటికే పెట్టిన పంట తేదీ భవిష్యత్తులో ఉండకూడదు'),
+      );
+    }
+    const value = {
+      ...(variety ? { variety } : {}),
+      ...(item.status ? { status: item.status } : {}),
+      ...(item.status && item.date ? { date: item.date } : {}),
+    };
+    if (Object.keys(value).length > 0) entries.push([key, value]);
+  }
+  return Object.fromEntries(entries);
+}
 
 @Injectable()
 export class FarmsService {
@@ -26,8 +55,14 @@ export class FarmsService {
       );
     }
     const now = new Date();
+    const { cropDetails, ...fields } = dto;
     const farmLand = await this.prisma.farmLand.create({
-      data: { ...dto, farmerId, cropAddedAt: Object.fromEntries(dto.primaryCrops.map((c) => [cropKey(c), now.toISOString()])) },
+      data: {
+        ...fields,
+        farmerId,
+        cropAddedAt: Object.fromEntries(dto.primaryCrops.map((c) => [cropKey(c), now.toISOString()])),
+        ...(cropDetails ? { cropDetails: storedCropDetails(cropDetails, dto.primaryCrops, now) } : {}),
+      },
     });
     await this.audit.log({
       actorId: farmerId,
@@ -58,7 +93,19 @@ export class FarmsService {
     const existing = await this.getOwned(id, farmerId); // ownership check
     const now = new Date();
     // Crops already on the parcel keep their date; only crops added now start counting from now.
-    const data = dto.primaryCrops ? { ...dto, cropAddedAt: this.datesAfterChange(existing, dto.primaryCrops, now) } : dto;
+    const { cropDetails, ...fields } = dto;
+    const crops = dto.primaryCrops ?? existing.primaryCrops;
+    // Details are replaced when sent; when only the crops change, those of removed crops go.
+    const details = cropDetails
+      ? storedCropDetails(cropDetails, crops, now)
+      : dto.primaryCrops && existing.cropDetails
+        ? this.detailsStillOnParcel(existing.cropDetails, crops)
+        : undefined;
+    const data = {
+      ...fields,
+      ...(dto.primaryCrops ? { cropAddedAt: this.datesAfterChange(existing, dto.primaryCrops, now) } : {}),
+      ...(details ? { cropDetails: details } : {}),
+    };
     const farmLand = await this.prisma.farmLand.update({ where: { id }, data });
     await this.audit.log({
       actorId: farmerId,
@@ -67,6 +114,11 @@ export class FarmsService {
       entityId: farmLand.id,
     });
     return farmLand;
+  }
+
+  private detailsStillOnParcel(stored: unknown, crops: string[]) {
+    const onParcel = new Set(crops.map(cropKey));
+    return Object.fromEntries(Object.entries(stored as Record<string, Record<string, string>>).filter(([key]) => onParcel.has(key)));
   }
 
   private datesAfterChange(existing: { cropAddedAt?: unknown; primaryCrops?: string[]; createdAt?: Date }, crops: string[], now: Date) {
@@ -97,7 +149,7 @@ export class FarmsService {
         archived: true,
         message: bi(
           'This parcel has cases or soil tests, so it was hidden from your list instead — they stay safe.',
-          'ఈ స్థలానికి కేసులు లేదా నేల పరీక్షలు ఉన్నాయి, కాబట్టి దాన్ని మీ జాబితా నుండి దాచాము — అవి భద్రంగా ఉంటాయి.',
+          'ఈ స్థలానికి కేసులు లేదా మట్టి పరీక్షలు ఉన్నాయి, కాబట్టి దాన్ని మీ జాబితా నుండి దాచాము — అవి భద్రంగా ఉంటాయి.',
         ),
       };
     }

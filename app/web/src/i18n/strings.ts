@@ -15,7 +15,6 @@ export interface Bilingual {
 // thousand literal types overflows the compiler, and nothing needs the exact wording as a type.
 const stringsDef = {
   brand: { en: 'Organic Carbon Farming with SPIN', te: 'ఆర్గానిక్ కార్బన్ ఫార్మింగ్ విత్ SPIN' },
-  brandGroup: { en: 'HARIHARAA Group', te: 'హరిహర గ్రూప్' },
 
   // Landing page
   landingTagline: {
@@ -154,7 +153,7 @@ const stringsDef = {
     te: 'మీ స్థానాన్ని పొందలేకపోయాము — దీన్ని దాటవేయవచ్చు, ఇది ఐచ్ఛికం.',
   },
   viewOnMapLink: { en: 'View on map', te: 'మ్యాప్‌లో చూడండి' },
-  saveParcelButton: { en: 'Save parcel', te: 'స్థలాన్ని సేవ్ చేయండి' },
+  saveParcelButton: { en: 'Save parcel', te: 'ఈ సమాచారాన్ని భద్రపరచండి' },
   noParcelsYet: { en: 'No parcels yet — add your first one.', te: 'ఇంకా స్థలాలు లేవు — మీ మొదటిదాన్ని జోడించండి.' },
   loading: { en: 'Loading…', te: 'లోడ్ అవుతోంది…' },
 
@@ -604,9 +603,9 @@ const stringsDef = {
   noCertificatesYet: { en: 'No certificates yet.', te: 'ఇంకా సర్టిఫికెట్లు లేవు.' },
 
   // Soil Laboratory (Module 7, generic — no lab partner integrated)
-  soilSamplesEyebrow: { en: 'Soil Testing', te: 'నేల పరీక్ష' },
-  soilSamplesTitle: { en: 'Soil Testing', te: 'నేల పరీక్ష' },
-  newSampleButton: { en: 'Request a soil test', te: 'నేల పరీక్షను అభ్యర్థించండి' },
+  soilSamplesEyebrow: { en: 'Soil Testing', te: 'మట్టి పరీక్ష' },
+  soilSamplesTitle: { en: 'Soil Testing', te: 'మట్టి పరీక్ష' },
+  newSampleButton: { en: 'Request a soil test', te: 'మట్టి పరీక్షను అభ్యర్థించండి' },
   creatingSample: { en: 'Submitting…', te: 'సమర్పిస్తోంది…' },
   couldNotCreateSample: { en: 'Could not submit this sample.', te: 'ఈ నమూనాను సమర్పించలేకపోయాము.' },
   couldNotLoadSamples: { en: 'Could not load soil samples.', te: 'నేల నమూనాలను లోడ్ చేయలేకపోయాము.' },
@@ -800,7 +799,7 @@ const stringsDef = {
 
   // HARIHARAA — public landing page
   hariharaaBrandTagline: { en: 'Real natural food, from our kitchen to yours', te: 'నిజమైన సహజ ఆహారం, మా వంటగది నుండి మీ వరకు' },
-  hariharaaTestimonialsHeading: { en: 'What our customers say', te: 'మా కస్టమర్లు ఏమంటున్నారు' },
+  hariharaaTestimonialsHeading: { en: 'What our farmers say', te: 'మా రైతులు ఏమంటున్నారు' },
   hariharaaTestimonial1: { en: 'Customer story 1', te: 'కస్టమర్ కథ 1' },
   hariharaaTestimonial2: { en: 'Customer story 2', te: 'కస్టమర్ కథ 2' },
   hariharaaTestimonial3: { en: 'Customer story 3', te: 'కస్టమర్ కథ 3' },
@@ -1268,6 +1267,30 @@ const stringsDef = {
   cropAgeDaysAtReport: { en: '{n} days on this parcel when reported', te: 'నివేదించినప్పుడు ఈ స్థలంలో {n} రోజులు' },
   cropAgeOneDayAtReport: { en: '1 day on this parcel when reported', te: 'నివేదించినప్పుడు ఈ స్థలంలో 1 రోజు' },
   cropAgeSameDay: { en: 'added the day it was reported', te: 'నివేదించిన రోజే చేర్చారు' },
+  cropDetailsHeading: { en: 'About each crop (optional)', te: 'ప్రతి పంట గురించి (ఐచ్ఛికం)' },
+  cropDetailsHint: {
+    en: 'Tap a crop to add its variety and when it was planted, or when you plan to plant it. It helps the expert give the right advice.',
+    te: 'పంట రకం, ఎప్పుడు పెట్టారు లేదా ఎప్పుడు పెట్టాలనుకుంటున్నారు అని చెప్పడానికి పంటను తాకండి. నిపుణుడు సరైన సలహా ఇవ్వడానికి ఇది సహాయపడుతుంది.',
+  },
+  cropVarietyField: { en: 'Seed or plant variety', te: 'విత్తన లేదా మొక్క రకం' },
+  cropVarietyHelp: { en: 'For example, the name written on the seed packet or given by the nursery.', te: 'ఉదాహరణకు, విత్తన ప్యాకెట్‌పై రాసిన లేదా నర్సరీ చెప్పిన పేరు.' },
+  cropPlantingQuestion: { en: 'Have you planted this crop?', te: 'ఈ పంట పెట్టారా?' },
+  cropPlantedChoice: { en: 'Already planted', te: 'పంట పెట్టాను' },
+  cropPlannedChoice: { en: 'Planning to plant', te: 'పంట పెట్టాలనుకుంటున్నాను' },
+  cropPlantAgeField: { en: 'Age of the plant (days)', te: 'మొక్క వయస్సు (రోజుల్లో)' },
+  cropPlantAgeHelp: { en: 'How many days since it was planted. The app keeps counting from here.', te: 'పెట్టి ఎన్ని రోజులైంది. ఇక్కడి నుండి యాప్ లెక్కిస్తూ ఉంటుంది.' },
+  cropPlannedDateField: { en: 'Date you plan to plant', te: 'పంట పెట్టాలనుకుంటున్న తేదీ' },
+  cropPlannedDateHelp: { en: 'An expected date is enough.', te: 'అంచనా తేదీ సరిపోతుంది.' },
+  cropVarietyIs: { en: 'Variety: {v}', te: 'రకం: {v}' },
+  cropPlantAgeDays: { en: 'Plant age: {n} days', te: 'మొక్క వయస్సు: {n} రోజులు' },
+  cropPlantAgeOneDay: { en: 'Plant age: 1 day', te: 'మొక్క వయస్సు: 1 రోజు' },
+  cropPlantedToday: { en: 'Planted today', te: 'ఈరోజే పెట్టారు' },
+  cropPlantAgeDaysAtReport: { en: 'Plant age when reported: {n} days', te: 'నివేదించినప్పుడు మొక్క వయస్సు: {n} రోజులు' },
+  cropPlantAgeOneDayAtReport: { en: 'Plant age when reported: 1 day', te: 'నివేదించినప్పుడు మొక్క వయస్సు: 1 రోజు' },
+  cropPlantedSameDay: { en: 'Planted the day it was reported', te: 'నివేదించిన రోజే పెట్టారు' },
+  cropPlanted: { en: 'Already planted', te: 'పంట పెట్టారు' },
+  cropPlanning: { en: 'Planning to plant', te: 'పంట పెట్టాలనుకుంటున్నారు' },
+  cropPlanningOn: { en: 'Planning to plant on {date}', te: '{date} న పంట పెట్టాలనుకుంటున్నారు' },
   caseCategoryMissing: { en: 'The case categories could not be loaded. Check your connection and open this page again.', te: 'కేసు వర్గాలను లోడ్ చేయలేకపోయాము. మీ కనెక్షన్ చూసి ఈ పేజీని మళ్ళీ తెరవండి.' },
   caseCategoryHint: { en: 'New cases start as Unknown Problem. Set the right category after reading the case.', te: 'కొత్త కేసులు తెలియని సమస్యగా మొదలవుతాయి. కేసు చదివిన తర్వాత సరైన వర్గాన్ని సెట్ చేయండి.' },
   caseCategorySaved: { en: 'Category saved', te: 'వర్గం సేవ్ అయింది' },
@@ -1463,7 +1486,7 @@ const stringsDef = {
   parcelDeleteButton: { en: 'Delete parcel', te: 'స్థలాన్ని తొలగించండి' },
   parcelDeleteConfirm: {
     en: 'Delete the parcel "{name}"? If it has cases or soil tests it is only hidden, so they stay safe.',
-    te: '"{name}" స్థలాన్ని తొలగించాలా? దానికి కేసులు లేదా నేల పరీక్షలు ఉంటే అది దాచబడుతుంది మాత్రమే, అవి భద్రంగా ఉంటాయి.',
+    te: '"{name}" స్థలాన్ని తొలగించాలా? దానికి కేసులు లేదా మట్టి పరీక్షలు ఉంటే అది దాచబడుతుంది మాత్రమే, అవి భద్రంగా ఉంటాయి.',
   },
   tourReplayButton: { en: 'Take the tour', te: 'టూర్ చూడండి' },
   tourLabel: { en: 'Guided tour', te: 'గైడెడ్ టూర్' },

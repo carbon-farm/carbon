@@ -101,8 +101,8 @@ export const TOURS: Record<Audience, TourStep[]> = {
     },
     {
       target: '/dashboard',
-      en: 'Your farm dashboard: a summary of your cases and what needs your attention. Each parcel shows how many days its crops have been growing.',
-      te: 'మీ వ్యవసాయ డాష్‌బోర్డ్: మీ కేసుల సారాంశం, మీ శ్రద్ధ అవసరమైనవి. ప్రతి స్థలం కింద దాని పంటలు ఎన్ని రోజులుగా పెరుగుతున్నాయో కనిపిస్తుంది.',
+      en: 'Your farm dashboard: a summary of your cases and what needs your attention. Each parcel shows how many days its crops have been growing; edit a parcel to add each crop’s variety and planting date.',
+      te: 'మీ వ్యవసాయ డాష్‌బోర్డ్: మీ కేసుల సారాంశం, మీ శ్రద్ధ అవసరమైనవి. ప్రతి స్థలం కింద దాని పంటలు ఎన్ని రోజులుగా పెరుగుతున్నాయో కనిపిస్తుంది. ప్రతి పంట రకం, నాటిన తేదీ జోడించడానికి స్థలాన్ని సవరించండి.',
     },
     {
       target: '/cases',
@@ -122,7 +122,7 @@ export const TOURS: Record<Audience, TourStep[]> = {
     {
       target: '/soil-samples',
       en: 'Soil Testing: request a soil test for your land and read the report here.',
-      te: 'నేల పరీక్ష: మీ భూమికి నేల పరీక్షను అభ్యర్థించి, నివేదికను ఇక్కడ చదవండి.',
+      te: 'మట్టి పరీక్ష: మీ భూమికి మట్టి పరీక్షను అభ్యర్థించి, నివేదికను ఇక్కడ చదవండి.',
     },
     {
       target: '/hariharaa/subscription',

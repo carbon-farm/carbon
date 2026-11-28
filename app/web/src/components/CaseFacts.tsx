@@ -1,7 +1,7 @@
 import { type Case } from '../api/cases';
 import { Bi, BiValue } from '../i18n/Bi';
 import { strings, caseCategoryLabel } from '../i18n/strings';
-import { cropAgeDays, cropAgeText, reportedAt } from '../lib/cropAge';
+import { cropSummary, reportedAt } from '../lib/cropAge';
 
 const isImage = (url: string) => /\.(jpe?g|png|webp)$/i.test(url);
 
@@ -11,7 +11,7 @@ export function CaseFacts({ theCase }: { theCase: Case }) {
   const parcel = theCase.farmLand;
   const cropName = theCase.crop?.name ?? theCase.cropName;
   const asOf = reportedAt(theCase);
-  const cropAge = cropAgeDays(parcel, cropName, asOf);
+  const cropLine = cropSummary(parcel, cropName, asOf, true);
   const sentOn = theCase.submittedAt ? new Date(theCase.submittedAt).toLocaleDateString() : null;
 
   return (
@@ -47,13 +47,13 @@ export function CaseFacts({ theCase }: { theCase: Case }) {
           <div className="field-label"><BiValue value={strings.caseFactsCropsOnParcel} /></div>
           <ul className="plain-list">
             {parcel.primaryCrops.map((name) => {
-              const days = cropAgeDays(parcel, name, asOf);
+              const line = cropSummary(parcel, name, asOf, true);
               return (
                 <li key={name}>
                   {name}
-                  {days !== null && (
+                  {line && (
                     <span className="hint">
-                      {' '}· {cropAgeText(days, true).en} / {cropAgeText(days, true).te}
+                      {' '}· {line.en} / {line.te}
                     </span>
                   )}
                 </li>
@@ -71,9 +71,9 @@ export function CaseFacts({ theCase }: { theCase: Case }) {
           <div className="field-label"><Bi id="articleCropField" /></div>
           <div>
             {cropName}
-            {cropAge !== null && (
+            {cropLine && (
               <span className="hint">
-                {' '}· {cropAgeText(cropAge, true).en} / {cropAgeText(cropAge, true).te}
+                {' '}· {cropLine.en} / {cropLine.te}
               </span>
             )}
           </div>

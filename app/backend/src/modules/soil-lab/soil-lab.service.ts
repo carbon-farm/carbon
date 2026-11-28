@@ -119,7 +119,7 @@ export class SoilLabService {
     await this.notifications.create(
       updated.farmerId,
       'soilsample.report.available',
-      bi('Your soil test report is ready', 'మీ నేల పరీక్ష నివేదిక సిద్ధంగా ఉంది'),
+      bi('Your soil test report is ready', 'మీ మట్టి పరీక్ష నివేదిక సిద్ధంగా ఉంది'),
       bi(`${updated.sampleCode} results are available`, `${updated.sampleCode} ఫలితాలు అందుబాటులో ఉన్నాయి`),
       `/soil-samples/${sampleId}`,
     );

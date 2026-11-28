@@ -39,4 +39,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     ),
     linkPath: '/marketplace',
   },
+  {
+    id: '2026-11-28-crop-details-and-wording',
+    title: bi('Update: crop variety and planting date on parcels; wording changes', 'అప్‌డేట్: స్థలాల్లో పంట రకం, నాటిన తేదీ; పదాల మార్పులు'),
+    body: bi(
+      'On each parcel, farmers can now add (optionally) the seed or plant variety of a crop, and either the age of a planted crop or the date they plan to plant. Moderators and experts see this on the case. The "HARIHARAA Group" mark is removed from the title bar, home page and order receipt. "What our customers say" is now "What our farmers say", and the Telugu wording for soil test and for saving a parcel has changed. Help, FAQs, the tour and the testers guide are updated.',
+      'ప్రతి స్థలంలో రైతులు ఇప్పుడు (ఐచ్ఛికంగా) పంట విత్తన లేదా మొక్క రకం, అలాగే పెట్టిన పంట వయస్సు లేదా పంట పెట్టాలనుకుంటున్న తేదీ జోడించవచ్చు. మోడరేటర్లు, నిపుణులకు ఇది కేసులో కనిపిస్తుంది. శీర్షిక పట్టీ, హోమ్ పేజీ, ఆర్డర్ రసీదు నుండి "హరిహర గ్రూప్" గుర్తు తొలగించబడింది. "మా కస్టమర్లు ఏమంటున్నారు" ఇప్పుడు "మా రైతులు ఏమంటున్నారు"; మట్టి పరీక్ష, స్థలం సమాచారం భద్రపరచడం పదాలు మారాయి. సహాయం, FAQలు, టూర్, టెస్టర్ల గైడ్ నవీకరించబడ్డాయి.',
+    ),
+    linkPath: '/admin',
+  },
 ];

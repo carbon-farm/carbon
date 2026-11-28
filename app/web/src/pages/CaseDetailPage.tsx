@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { ApiError } from '../api/client';
 import { shrinkImage } from '../lib/image';
-import { cropAgeDays, cropAgeText, reportedAt } from '../lib/cropAge';
+import { cropSummary, reportedAt } from '../lib/cropAge';
 import { CaseHistory } from '../components/CaseHistory';
 import { getCase, submitCase, respondToFollowUp, confirmCase, disputeCase, uploadCaseEvidence, removeCaseEvidence, type Case } from '../api/cases';
 import { Bi, BiValue, biInline } from '../i18n/Bi';
@@ -135,7 +135,7 @@ ${strings.evidenceRemoveConfirm.te}`)) return;
     }
   }
 
-  const cropAge = theCase ? cropAgeDays(theCase.farmLand, theCase.crop?.name ?? theCase.cropName, reportedAt(theCase)) : null;
+  const cropLine = theCase ? cropSummary(theCase.farmLand, theCase.crop?.name ?? theCase.cropName, reportedAt(theCase), true) : null;
 
   return (
     <>
@@ -180,9 +180,9 @@ ${strings.evidenceRemoveConfirm.te}`)) return;
                 <div className="field-label"><Bi id="articleCropField" /></div>
                 <div>
                   {theCase.crop?.name ?? theCase.cropName}
-                  {cropAge !== null && (
+                  {cropLine && (
                     <span className="hint">
-                      {' '}· {cropAgeText(cropAge, true).en} / {cropAgeText(cropAge, true).te}
+                      {' '}· {cropLine.en} / {cropLine.te}
                     </span>
                   )}
                 </div>

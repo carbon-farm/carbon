@@ -9,6 +9,8 @@ import { listCrops, type Crop } from '../api/configuration';
 import { ParcelCard } from '../components/ParcelCard';
 import { ListBar } from '../components/ListBar';
 import { CropChips } from '../components/CropChips';
+import { CropDetailsFields } from '../components/CropDetailsFields';
+import { cropDetailsPayload, type CropDetail } from '../lib/cropAge';
 import { getAdviceForMe, type ForMeResult } from '../api/knowledge';
 import { caseCategoryLabel } from '../i18n/strings';
 import { Bi, BiValue, biInline } from '../i18n/Bi';
@@ -33,6 +35,7 @@ export function DashboardPage() {
   const [samples, setSamples] = useState<SoilSample[]>([]);
   const [cropList, setCropList] = useState<Crop[]>([]);
   const [newCrops, setNewCrops] = useState<string[]>([]);
+  const [newDetails, setNewDetails] = useState<Record<string, CropDetail>>({});
   const [advice, setAdvice] = useState<ForMeResult | null>(null);
   const [removingId, setRemovingId] = useState<string | null>(null);
   const [removeNotice, setRemoveNotice] = useState<string | null>(null);
@@ -111,18 +114,21 @@ export function DashboardPage() {
       return;
     }
 
+    const cropDetails = cropDetailsPayload(primaryCrops, newDetails);
     try {
       const farm = await createFarm(session.accessToken, {
         label,
         address,
         landSizeAcres,
         primaryCrops,
+        ...(cropDetails.length > 0 ? { cropDetails } : {}),
         ...(coords ? { latitude: coords.latitude, longitude: coords.longitude } : {}),
       });
       setFarms((prev) => [farm, ...prev]);
       setShowAddForm(false);
       setCoords(null);
       setNewCrops([]);
+      setNewDetails({});
       formEl.reset();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : `${strings.couldNotAddParcel.en} / ${strings.couldNotAddParcel.te}`);
@@ -280,6 +286,7 @@ export function DashboardPage() {
                 <Bi id="cropsPickLabel" />
                 <CropChips crops={cropList} value={newCrops} onChange={setNewCrops} />
               </div>
+              <CropDetailsFields crops={newCrops} known={cropList} value={newDetails} onChange={setNewDetails} />
               <button type="submit">
                 <Bi id="saveParcelButton" />
               </button>

@@ -1,3 +1,4 @@
+import type { CropDetail } from '../lib/cropAge';
 import { apiRequest, apiUpload } from './client';
 
 export type CaseStatus =
@@ -27,6 +28,7 @@ export interface Case {
     landSizeAcres?: number;
     primaryCrops?: string[];
     cropAddedAt?: Record<string, string> | null;
+    cropDetails?: Record<string, CropDetail> | null;
     latitude?: number | null;
     longitude?: number | null;
     createdAt?: string;

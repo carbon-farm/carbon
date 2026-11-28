@@ -115,6 +115,8 @@ const cases = [
   ['MEMBER', 'what is recent advice on my dashboard', 'dashboard-advice'],
   ['MEMBER', 'how do I change the crops on my parcel', 'edit-parcel'],
   ['MEMBER', 'how do I ask for a soil test for one parcel', 'parcel-soil-test'],
+  ['MEMBER', 'how do I add the seed variety of my crop', 'crop-details'],
+  ['MEMBER', 'where do I enter the planting date', 'crop-details'],
   ['MEMBER', 'the advice did not work what now', 'advice-did-not-work'],
   ['MEMBER', 'how do I add several items to my cart', 'add-more-items'],
   ['MEMBER', 'how do I find my crop in the long list', 'find-my-crop'],

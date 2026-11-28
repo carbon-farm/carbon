@@ -9,10 +9,6 @@ export function LandingPage() {
         <div className="hero-inner">
           <img className="hero-logo" src="/logo-512.webp" width="200" height="200" alt="" />
           <Bi id="brand" as="h1" />
-          <p className="hero-group">
-            <span className="bi-en">{strings.brandGroup.en}</span>
-            <span className="bi-te">{strings.brandGroup.te}</span>
-          </p>
           <BiValue value={strings.landingTagline} as="p" className="hero-tagline" />
           <div className="hero-actions">
             <Link to="/login">

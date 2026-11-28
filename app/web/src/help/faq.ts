@@ -40,7 +40,7 @@ export const FAQS: Faq[] = [
     a: [
       {
         en: 'Shop for farm inputs and natural foods, and (with a membership) ask experts about problems in your field, read advice articles, take courses and order soil tests. Everything is in English and Telugu.',
-        te: 'వ్యవసాయ ఇన్‌పుట్లు, సహజ ఆహారాలు కొనవచ్చు, మరియు (సభ్యత్వంతో) మీ పొలంలోని సమస్యల గురించి నిపుణులను అడగవచ్చు, సలహా వ్యాసాలు చదవవచ్చు, కోర్సులు చేయవచ్చు, నేల పరీక్షలు ఆర్డర్ చేయవచ్చు. అంతా ఇంగ్లీష్, తెలుగులో ఉంటుంది.',
+        te: 'వ్యవసాయ ఇన్‌పుట్లు, సహజ ఆహారాలు కొనవచ్చు, మరియు (సభ్యత్వంతో) మీ పొలంలోని సమస్యల గురించి నిపుణులను అడగవచ్చు, సలహా వ్యాసాలు చదవవచ్చు, కోర్సులు చేయవచ్చు, మట్టి పరీక్షలు ఆర్డర్ చేయవచ్చు. అంతా ఇంగ్లీష్, తెలుగులో ఉంటుంది.',
       },
     ],
     keywords: ['what is this app', 'what can i do', 'about this app', 'features', 'ఏమి చేయవచ్చు', 'ఈ యాప్', 'యాప్ ఏమిటి', 'emi chesukovachu'],
@@ -248,7 +248,7 @@ export const FAQS: Faq[] = [
     a: [
       {
         en: 'Checkout and the farm-advice features (My cases, Knowledge, Courses, Soil Testing) need an active membership. Browsing and filling a cart are free for everyone. Pay on the My subscription page to unlock them.',
-        te: 'చెక్అవుట్, వ్యవసాయ సలహా సౌకర్యాలకు (నా కేసులు, జ్ఞానం, కోర్సులు, నేల పరీక్ష) యాక్టివ్ సభ్యత్వం అవసరం. బ్రౌజ్ చేయడం, కార్ట్ నింపడం అందరికీ ఉచితం. వాటిని అన్‌లాక్ చేయడానికి నా సభ్యత్వం పేజీలో చెల్లించండి.',
+        te: 'చెక్అవుట్, వ్యవసాయ సలహా సౌకర్యాలకు (నా కేసులు, జ్ఞానం, కోర్సులు, మట్టి పరీక్ష) యాక్టివ్ సభ్యత్వం అవసరం. బ్రౌజ్ చేయడం, కార్ట్ నింపడం అందరికీ ఉచితం. వాటిని అన్‌లాక్ చేయడానికి నా సభ్యత్వం పేజీలో చెల్లించండి.',
       },
     ],
     keywords: ['not check out', 'cant checkout', 'cant check out', 'cannot checkout', 'why cant', 'చెక్అవుట్ ఎందుకు', 'తెరవలేక', 'members only', 'locked', 'cannot check out', "can't checkout", 'cannot checkout', 'membership required', 'need membership', 'unlock', 'why locked', 'సభ్యులకు మాత్రమే', 'లాక్', 'అన్‌లాక్', 'locked undi'],
@@ -459,11 +459,11 @@ export const FAQS: Faq[] = [
     a: [
       {
         en: 'Open Soil Testing and request a sample for your land (tick the collection-instructions box). You can follow it through dispatch, receipt and testing, and read or download the report when it is ready.',
-        te: 'నేల పరీక్ష తెరిచి మీ భూమికి నమూనా అభ్యర్థించండి (సేకరణ సూచనల బాక్స్ టిక్ చేయండి). పంపడం, అందుకోవడం, పరీక్ష దశల్లో దాన్ని అనుసరించవచ్చు, నివేదిక సిద్ధమైనప్పుడు చదవవచ్చు లేదా డౌన్‌లోడ్ చేయవచ్చు.',
+        te: 'మట్టి పరీక్ష తెరిచి మీ భూమికి నమూనా అభ్యర్థించండి (సేకరణ సూచనల బాక్స్ టిక్ చేయండి). పంపడం, అందుకోవడం, పరీక్ష దశల్లో దాన్ని అనుసరించవచ్చు, నివేదిక సిద్ధమైనప్పుడు చదవవచ్చు లేదా డౌన్‌లోడ్ చేయవచ్చు.',
       },
     ],
-    keywords: ['soil', 'soil test', 'soil testing', 'sample', 'lab', 'report', 'నేల', 'నేల పరీక్ష', 'నమూనా', 'మట్టి', 'matti'],
-    link: { to: '/soil-samples', label: { en: 'Open Soil Testing', te: 'నేల పరీక్ష తెరవండి' } },
+    keywords: ['soil', 'soil test', 'soil testing', 'sample', 'lab', 'report', 'నేల', 'నేల పరీక్ష', 'మట్టి పరీక్ష', 'నమూనా', 'మట్టి', 'matti'],
+    link: { to: '/soil-samples', label: { en: 'Open Soil Testing', te: 'మట్టి పరీక్ష తెరవండి' } },
   },
 
   {
@@ -585,7 +585,7 @@ export const FAQS: Faq[] = [
     a: [
       {
         en: 'On the Dashboard, under Farm/Land parcels, tap “Delete parcel” on it and confirm. A parcel nobody has used is removed. A parcel that already has cases or soil tests is only hidden from your list — so the cases, the expert’s advice and the test reports stay safe. The same name, place and size cannot be added twice.',
-        te: 'డాష్‌బోర్డ్‌లో, పొలం స్థలాల కింద, దానిపై “స్థలాన్ని తొలగించండి” తాకి నిర్ధారించండి. ఎవరూ వాడని స్థలం తీసివేయబడుతుంది. ఇప్పటికే కేసులు లేదా నేల పరీక్షలు ఉన్న స్థలం మీ జాబితా నుండి దాచబడుతుంది మాత్రమే — కాబట్టి కేసులు, నిపుణుడి సలహా, పరీక్ష నివేదికలు భద్రంగా ఉంటాయి. ఒకే పేరు, ప్రదేశం, పరిమాణంతో రెండుసార్లు జోడించలేరు.',
+        te: 'డాష్‌బోర్డ్‌లో, పొలం స్థలాల కింద, దానిపై “స్థలాన్ని తొలగించండి” తాకి నిర్ధారించండి. ఎవరూ వాడని స్థలం తీసివేయబడుతుంది. ఇప్పటికే కేసులు లేదా మట్టి పరీక్షలు ఉన్న స్థలం మీ జాబితా నుండి దాచబడుతుంది మాత్రమే — కాబట్టి కేసులు, నిపుణుడి సలహా, పరీక్ష నివేదికలు భద్రంగా ఉంటాయి. ఒకే పేరు, ప్రదేశం, పరిమాణంతో రెండుసార్లు జోడించలేరు.',
       },
     ],
     keywords: ['delete parcel', 'remove parcel', 'delete land', 'remove land', 'duplicate parcel', 'added twice', 'parcel twice', 'delete farm', 'remove farm', 'స్థలాన్ని తొలగించ', 'స్థలం తొలగించ', 'పార్సెల్'],
@@ -597,11 +597,24 @@ export const FAQS: Faq[] = [
     q: { en: 'How do I change a parcel or its crops?', te: 'స్థలాన్ని లేదా దాని పంటలను ఎలా మార్చాలి?' },
     a: [
       {
-        en: 'On the Dashboard, under Farm/Land parcels, tap “Edit parcel”. Change the name, place or size, then tap the crops it grows (or type a crop that is not shown and tap Add). Tap Save parcel. Advice on your dashboard follows the crops you choose. Under each parcel you also see how many days each crop has been on it (the crop’s age); a crop you add now counts from today, and for parcels made before this feature it counts from when the parcel was created.',
-        te: 'డాష్‌బోర్డ్‌లో, పొలం స్థలాల కింద, “స్థలాన్ని సవరించండి” తాకండి. పేరు, ప్రదేశం లేదా పరిమాణం మార్చి, అది పండించే పంటలను తాకండి (లేదా కనిపించని పంటను టైప్ చేసి జోడించండి తాకండి). స్థలాన్ని సేవ్ చేయండి తాకండి. మీ డాష్‌బోర్డ్‌లోని సలహా మీరు ఎంచుకున్న పంటలను అనుసరిస్తుంది. ప్రతి స్థలం కింద ప్రతి పంట ఎన్ని రోజులుగా ఉందో (పంట వయస్సు) కూడా కనిపిస్తుంది; ఇప్పుడు జోడించిన పంట ఈ రోజు నుండి లెక్కించబడుతుంది, ఈ సదుపాయానికి ముందు చేసిన స్థలాలకు స్థలం సృష్టించిన రోజు నుండి.',
+        en: 'On the Dashboard, under Farm/Land parcels, tap “Edit parcel”. Change the name, place or size, then tap the crops it grows (or type a crop that is not shown and tap Add). Under “About each crop” you can also add its variety and when it was planted. Tap Save parcel. Advice on your dashboard follows the crops you choose. Under each parcel you also see how many days each crop has been on it (the crop’s age); a crop you add now counts from today, and for parcels made before this feature it counts from when the parcel was created.',
+        te: 'డాష్‌బోర్డ్‌లో, పొలం స్థలాల కింద, “స్థలాన్ని సవరించండి” తాకండి. పేరు, ప్రదేశం లేదా పరిమాణం మార్చి, అది పండించే పంటలను తాకండి (లేదా కనిపించని పంటను టైప్ చేసి జోడించండి తాకండి). “ప్రతి పంట గురించి” కింద పంట రకం, ఎప్పుడు పెట్టారో కూడా జోడించవచ్చు. “ఈ సమాచారాన్ని భద్రపరచండి” తాకండి. మీ డాష్‌బోర్డ్‌లోని సలహా మీరు ఎంచుకున్న పంటలను అనుసరిస్తుంది. ప్రతి స్థలం కింద ప్రతి పంట ఎన్ని రోజులుగా ఉందో (పంట వయస్సు) కూడా కనిపిస్తుంది; ఇప్పుడు జోడించిన పంట ఈ రోజు నుండి లెక్కించబడుతుంది, ఈ సదుపాయానికి ముందు చేసిన స్థలాలకు స్థలం సృష్టించిన రోజు నుండి.',
       },
     ],
     keywords: ['edit parcel', 'change parcel', 'change crops', 'add crop', 'crop not in list', 'other crop', 'update parcel', 'edit land', 'స్థలాన్ని సవరించ', 'పంటలను మార్చ', 'పంట జోడించ'],
+    link: { to: '/dashboard', label: { en: 'Open Dashboard', te: 'డాష్‌బోర్డ్ తెరవండి' } },
+  },
+  {
+    id: 'crop-details',
+    audience: MEMBER,
+    q: { en: 'How do I add my crop’s variety, plant age or planting date?', te: 'నా పంట రకం, మొక్క వయస్సు లేదా నాటే తేదీని ఎలా జోడించాలి?' },
+    a: [
+      {
+        en: 'On the Dashboard, add a parcel or tap “Edit parcel”. Under “About each crop”, tap the crop. Type the seed or plant variety. Then choose “Already planted” and enter the age of the plant in days, or choose “Planning to plant” and pick the date. Tap Save parcel. All of it is optional; the expert sees it on your case.',
+        te: 'డాష్‌బోర్డ్‌లో స్థలాన్ని జోడించండి లేదా “స్థలాన్ని సవరించండి” తాకండి. “ప్రతి పంట గురించి” కింద పంటను తాకండి. విత్తన లేదా మొక్క రకం టైప్ చేయండి. తర్వాత “పంట పెట్టాను” ఎంచుకుని మొక్క వయస్సు రోజుల్లో రాయండి, లేదా “పంట పెట్టాలనుకుంటున్నాను” ఎంచుకుని తేదీ ఇవ్వండి. “ఈ సమాచారాన్ని భద్రపరచండి” తాకండి. ఇవన్నీ ఐచ్ఛికం; మీ కేసులో నిపుణుడికి కనిపిస్తాయి.',
+      },
+    ],
+    keywords: ['variety', 'crop variety', 'seed variety', 'plant variety', 'age of plant', 'plant age', 'planting date', 'planted', 'planning to plant', 'sowing date', 'పంట రకం', 'విత్తన రకం', 'మొక్క వయస్సు', 'నాటే తేదీ'],
     link: { to: '/dashboard', label: { en: 'Open Dashboard', te: 'డాష్‌బోర్డ్ తెరవండి' } },
   },
   {

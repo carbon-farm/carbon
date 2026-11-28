@@ -1,4 +1,5 @@
-import { cropAgeDays, cropAgeText } from '../lib/cropAge';
+import { cropDetailsPayload, cropSummary, type CropDetail } from '../lib/cropAge';
+import { CropDetailsFields } from './CropDetailsFields';
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
@@ -35,12 +36,14 @@ export function ParcelCard({
   const [address, setAddress] = useState(farm.address);
   const [size, setSize] = useState(String(farm.landSizeAcres));
   const [crops, setCrops] = useState<string[]>(farm.primaryCrops);
+  const [details, setDetails] = useState<Record<string, CropDetail>>(farm.cropDetails ?? {});
 
   function startEdit() {
     setLabel(farm.label);
     setAddress(farm.address);
     setSize(String(farm.landSizeAcres));
     setCrops(farm.primaryCrops);
+    setDetails(farm.cropDetails ?? {});
     setError(null);
     setEditing(true);
   }
@@ -54,12 +57,16 @@ export function ParcelCard({
     }
     setSaving(true);
     setError(null);
+    const cropDetails = cropDetailsPayload(crops, details);
+    const hadDetails = Object.keys(farm.cropDetails ?? {}).length > 0;
     try {
       const updated = await updateFarm(session.accessToken, farm.id, {
         label: label.trim(),
         address: address.trim(),
         landSizeAcres: Number(size),
         primaryCrops: crops,
+        // sent empty only to clear what was there
+        ...(cropDetails.length > 0 || hadDetails ? { cropDetails } : {}),
       });
       onUpdated(updated);
       setEditing(false);
@@ -97,6 +104,7 @@ export function ParcelCard({
             <Bi id="cropsPickLabel" />
             <CropChips crops={cropList} value={crops} onChange={setCrops} />
           </div>
+          <CropDetailsFields crops={crops} known={cropList} value={details} onChange={setDetails} />
           <div className="button-row">
             <button type="submit" disabled={saving}>
               {saving ? <BiValue value={strings.savingParcel} /> : <Bi id="saveParcelButton" />}
@@ -113,10 +121,10 @@ export function ParcelCard({
             {farm.address} · {farm.landSizeAcres} acres · {farm.primaryCrops.join(', ')}
           </div>
           {farm.primaryCrops.map((name) => {
-            const days = cropAgeDays(farm, name);
-            return days === null ? null : (
+            const line = cropSummary(farm, name);
+            return line === null ? null : (
               <div className="meta" key={name}>
-                {name}: {cropAgeText(days).en} / {cropAgeText(days).te}
+                {name}: {line.en} / {line.te}
               </div>
             );
           })}
