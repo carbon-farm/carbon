@@ -48,4 +48,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     ),
     linkPath: '/admin',
   },
+  {
+    id: '2026-12-14-practice-done-and-tester-rows',
+    title: bi('Update: "I have done this" on answered cases, speak your answer, new soil and farming choices', 'అప్‌డేట్: సమాధానం వచ్చిన కేసులో "నేను ఇది చేశాను", సమాధానం మాట్లాడవచ్చు, కొత్త నేల, సాగు ఎంపికలు'),
+    body: bi(
+      'On an answered case the farmer can now tell the expert what they did and add new photos; the expert is notified and it appears in the case history. Experts can speak their answer instead of typing. Report a problem has three new soil types (Sandy, Cheruvu mati / Alluvial, Pond soil), and "Transitioning to Organic" is now "Transforming to OCF Organic from Chemical / Natural / Organic". The locked-feature button now reads "Unlock by paying the membership fee", and the payment page explains the UTR reference number and warns never to share an OTP or UPI PIN. Help, FAQs, the tour and the testers guide are updated.',
+      'సమాధానం వచ్చిన కేసులో రైతు తాను ఏమి చేశారో నిపుణుడికి చెప్పి కొత్త ఫోటోలు జోడించవచ్చు; నిపుణుడికి నోటిఫికేషన్ వెళ్తుంది, కేసు చరిత్రలో కనిపిస్తుంది. నిపుణులు టైప్ చేయకుండా సమాధానాన్ని మాట్లాడవచ్చు. సమస్య నివేదికలో మూడు కొత్త నేల రకాలు (ఇసుక నేల, చెరువు మట్టి / ఒండ్రు నేల, చెరువు నేల) ఉన్నాయి; "సేంద్రియ మార్పు దిశగా" ఇప్పుడు "రసాయనిక / ప్రకృతి / సేంద్రియ నుండి OCF సేంద్రియానికి మారుతున్నాను". లాక్ అయిన సౌకర్యాల బటన్ ఇప్పుడు "సభ్యత్వ రుసుము చెల్లించి అన్‌లాక్ చేయండి" అని ఉంది; చెల్లింపు పేజీ UTR రిఫరెన్స్ నంబర్‌ను వివరిస్తుంది, OTP లేదా UPI PIN ఎవరికీ చెప్పవద్దని హెచ్చరిస్తుంది. సహాయం, FAQలు, టూర్, టెస్టర్ల గైడ్ నవీకరించబడ్డాయి.',
+    ),
+    linkPath: '/admin',
+  },
 ];

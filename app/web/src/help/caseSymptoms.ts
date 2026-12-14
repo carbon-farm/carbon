@@ -119,6 +119,9 @@ export const SOIL_QUESTIONS: ChoiceQuestion[] = [
       { id: 'red-sandy', label: { en: 'Red soil – sandy', te: 'ఎర్ర నేల – ఎర్ర ఇసుక పొర నేల' } },
       { id: 'black-clay', label: { en: 'Black soil – clay', te: 'నల్ల నేల – నల్ల బంక నేల' } },
       { id: 'black-sandy', label: { en: 'Black soil – sandy', te: 'నల్ల నేల – నల్ల ఇసుక పొర నేల' } },
+      { id: 'sandy', label: { en: 'Sandy soil', te: 'ఇసుక నేల' } },
+      { id: 'alluvial', label: { en: 'Cheruvu mati / Alluvial soil', te: 'చెరువు మట్టి / ఒండ్రు నేల' } },
+      { id: 'pond', label: { en: 'Pond soil', te: 'చెరువు నేల' } },
     ],
   },
   {
@@ -160,7 +163,9 @@ export const FIELD_QUESTIONS: ChoiceQuestion[] = [
     options: [
       { id: 'chemical', label: { en: 'Chemical', te: 'రసాయనిక' } },
       { id: 'organic', label: { en: 'Organic', te: 'సేంద్రియ' } },
-      { id: 'transitioning', label: { en: 'Transitioning to Organic', te: 'సేంద్రియ మార్పు దిశగా' } },
+      { id: 'to-ocf-from-chemical', label: { en: 'Transforming to OCF Organic from Chemical', te: 'రసాయనిక నుండి OCF సేంద్రియానికి మారుతున్నాను' } },
+      { id: 'to-ocf-from-natural', label: { en: 'Transforming to OCF Organic from Natural', te: 'ప్రకృతి సాగు నుండి OCF సేంద్రియానికి మారుతున్నాను' } },
+      { id: 'to-ocf-from-organic', label: { en: 'Transforming to OCF Organic from Organic', te: 'సేంద్రియ నుండి OCF సేంద్రియానికి మారుతున్నాను' } },
       { id: 'natural', label: { en: 'Natural farming', te: 'ప్రకృతి' } },
     ],
   },

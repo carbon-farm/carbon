@@ -7,6 +7,7 @@ import { CreateCaseDto } from './dto/create-case.dto';
 import { UpdateCaseDto } from './dto/update-case.dto';
 import { AssignCaseDto } from './dto/assign-case.dto';
 import { RequestFollowUpDto, RespondFollowUpDto } from './dto/follow-up.dto';
+import { PracticeDoneDto } from './dto/practice-done.dto';
 import { AnswerCaseDto } from './dto/answer-case.dto';
 import { ConfirmPriorityDto } from './dto/confirm-priority.dto';
 import { RemoveEvidenceDto } from './dto/remove-evidence.dto';
@@ -138,6 +139,12 @@ export class CasesController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.casesService.respondFollowUp(id, user.userId, dto);
+  }
+
+  @Roles(Role.MEMBER)
+  @Post(':id/practice-done')
+  practiceDone(@Param('id') id: string, @Body() dto: PracticeDoneDto, @CurrentUser() user: AuthenticatedUser) {
+    return this.casesService.practiceDone(id, user.userId, dto);
   }
 
   @Roles(Role.EXPERT)

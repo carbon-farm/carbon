@@ -346,6 +346,31 @@ describe('CasesService', () => {
       expect(result.resolutionNotes).toBe('Spray neem oil.');
     });
 
+    it('practiceDone records an entry on an answered case, keeps it ANSWERED and tells the expert', async () => {
+      const caseEvent = { create: jest.fn().mockResolvedValue({}) };
+      Object.assign(prisma, { caseEvent });
+      prisma.case.findUnique.mockResolvedValue(
+        buildCase({ status: CaseStatus.ANSWERED, farmerId: 'farmer-1', assignedExpertId: 'expert-1', caseNumber: 'CASE-1' }),
+      );
+
+      const result = await service.practiceDone('case-1', 'farmer-1', { note: '  Sprayed on Monday  ', photos: 2 });
+      expect(result.status).toBe(CaseStatus.ANSWERED);
+      expect(prisma.case.update).not.toHaveBeenCalled();
+      expect(caseEvent.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({ caseId: 'case-1', kind: 'PRACTICE_DONE', actorId: 'farmer-1', text: expect.stringContaining('Sprayed on Monday') }),
+      });
+      expect(caseEvent.create.mock.calls[0][0].data.text).toContain('+2 photos');
+      expect(notifications.create).toHaveBeenCalledWith('expert-1', 'case.practice.done', expect.anything(), expect.anything(), '/expert/cases/case-1');
+    });
+
+    it('practiceDone is refused unless the case is answered, and for another farmer', async () => {
+      prisma.case.findUnique.mockResolvedValue(buildCase({ status: CaseStatus.EXPERT_WORKING, farmerId: 'farmer-1' }));
+      await expect(service.practiceDone('case-1', 'farmer-1', { note: 'Done' })).rejects.toBeInstanceOf(BadRequestException);
+      prisma.case.findUnique.mockResolvedValue(buildCase({ status: CaseStatus.ANSWERED, farmerId: 'farmer-1' }));
+      await expect(service.practiceDone('case-1', 'someone-else', { note: 'Done' })).rejects.toBeInstanceOf(ForbiddenException);
+      expect(notifications.create).not.toHaveBeenCalled();
+    });
+
     it('confirm closes the case as RESOLVED', async () => {
       prisma.case.findUnique.mockResolvedValue(buildCase({ status: CaseStatus.ANSWERED, farmerId: 'farmer-1' }));
       prisma.case.update.mockImplementation(({ data }) => Promise.resolve(buildCase({ ...data })));

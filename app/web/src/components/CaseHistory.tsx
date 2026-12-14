@@ -12,6 +12,7 @@ const LABEL: Record<CaseEvent['kind'], StringKey> = {
   ANSWERED: 'historyAnswered',
   DISPUTED: 'historyDisputed',
   CONFIRMED: 'historyConfirmed',
+  PRACTICE_DONE: 'historyPracticeDone',
 };
 
 // The whole conversation on a case, oldest first: what was reported, every question and reply,

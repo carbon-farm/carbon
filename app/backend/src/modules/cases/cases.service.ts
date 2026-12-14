@@ -18,6 +18,7 @@ import { CreateCaseDto } from './dto/create-case.dto';
 import { UpdateCaseDto } from './dto/update-case.dto';
 import { AssignCaseDto } from './dto/assign-case.dto';
 import { RequestFollowUpDto, RespondFollowUpDto } from './dto/follow-up.dto';
+import { PracticeDoneDto } from './dto/practice-done.dto';
 import { AnswerCaseDto } from './dto/answer-case.dto';
 import { ConfirmPriorityDto } from './dto/confirm-priority.dto';
 
@@ -383,6 +384,33 @@ export class CasesService {
       );
     }
     return updated;
+  }
+
+  // Farmer: "I did what you advised", with a few words (the new photos are added through the
+  // evidence upload just before). The case stays ANSWERED; the entry goes on the case history and
+  // the expert is told.
+  async practiceDone(caseId: string, farmerId: string, dto: PracticeDoneDto): Promise<Case> {
+    const existing = await this.getOwnedByFarmer(caseId, farmerId);
+    this.assertStatus(existing, [CaseStatus.ANSWERED], 'record the practice on');
+    const photos = dto.photos ?? 0;
+    const text = photos > 0 ? `${dto.note.trim()}\n(+${photos} photo${photos > 1 ? 's' : ''} / ఫోటోలు)` : dto.note.trim();
+    await this.recordEvent(caseId, CaseEventKind.PRACTICE_DONE, farmerId, text);
+    await this.audit.log({
+      actorId: farmerId,
+      action: 'case.practice.done',
+      entityType: 'Case',
+      entityId: caseId,
+    });
+    if (existing.assignedExpertId) {
+      await this.notifications.create(
+        existing.assignedExpertId,
+        'case.practice.done',
+        bi('The farmer has followed your advice', 'రైతు మీ సలహాను పాటించారు'),
+        bi(`${existing.caseNumber ?? 'A case'} has a practice update`, `${existing.caseNumber ?? 'ఒక కేసు'}కు ఆచరణ నవీకరణ ఉంది`),
+        `/expert/cases/${caseId}`,
+      );
+    }
+    return existing;
   }
 
   // Expert: EXPERT_WORKING -> ANSWERED.

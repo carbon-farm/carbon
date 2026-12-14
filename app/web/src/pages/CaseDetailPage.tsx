@@ -5,7 +5,7 @@ import { ApiError } from '../api/client';
 import { shrinkImage } from '../lib/image';
 import { cropSummary, reportedAt } from '../lib/cropAge';
 import { CaseHistory } from '../components/CaseHistory';
-import { getCase, submitCase, respondToFollowUp, confirmCase, disputeCase, uploadCaseEvidence, removeCaseEvidence, type Case } from '../api/cases';
+import { getCase, submitCase, respondToFollowUp, recordPracticeDone, confirmCase, disputeCase, uploadCaseEvidence, removeCaseEvidence, type Case } from '../api/cases';
 import { Bi, BiValue, biInline } from '../i18n/Bi';
 import { strings, caseCategoryLabel, caseStatusLabel } from '../i18n/strings';
 import { bilingualInvalidHandler, clearCustomValidity } from '../i18n/validation';
@@ -27,6 +27,9 @@ export function CaseDetailPage() {
   const [uploading, setUploading] = useState(false);
   const [removing, setRemoving] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [practiceBusy, setPracticeBusy] = useState(false);
+  const [practiceSent, setPracticeSent] = useState(false);
+  const [practiceCount, setPracticeCount] = useState(0);
 
   useEffect(() => {
     if (!session || !id) return;
@@ -76,6 +79,32 @@ export function CaseDetailPage() {
       setError(err instanceof ApiError ? err.message : `${strings.couldNotRespond.en} / ${strings.couldNotRespond.te}`);
     } finally {
       setBusy(false);
+    }
+  }
+
+  // "I have done what you advised": the new photos go up first, then the note that mentions them.
+  async function handlePracticeDone(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!session || !theCase) return;
+    const formEl = event.currentTarget;
+    const data = new FormData(formEl);
+    const note = String(data.get('note') ?? '');
+    const files = data.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0);
+    setPracticeBusy(true);
+    setPracticeSent(false);
+    setError(null);
+    try {
+      let latest: Case = theCase;
+      for (const file of files) latest = await uploadCaseEvidence(session.accessToken, theCase.id, await shrinkImage(file));
+      await recordPracticeDone(session.accessToken, theCase.id, note, files.length);
+      setCase({ ...latest });
+      setPracticeCount((n) => n + 1);
+      setPracticeSent(true);
+      formEl.reset();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : `${strings.couldNotSendPracticeDone.en} / ${strings.couldNotSendPracticeDone.te}`);
+    } finally {
+      setPracticeBusy(false);
     }
   }
 
@@ -240,7 +269,7 @@ ${strings.evidenceRemoveConfirm.te}`)) return;
             )}
           </div>
 
-          {theCase.status !== 'DRAFT' && <CaseHistory caseId={theCase.id} version={theCase.status} />}
+          {theCase.status !== 'DRAFT' && <CaseHistory caseId={theCase.id} version={`${theCase.status}-${practiceCount}`} />}
 
           {theCase.status === 'DRAFT' && (
             <div className="card">
@@ -283,6 +312,27 @@ ${strings.evidenceRemoveConfirm.te}`)) return;
               <button type="button" className="secondary" onClick={handleDispute} disabled={resolutionAction !== null}>
                 {resolutionAction === 'dispute' ? <BiValue value={strings.disputing} /> : <Bi id="disputeResolutionButton" />}
               </button>
+            </div>
+          )}
+
+          {theCase.status === 'ANSWERED' && theCase.resolutionNotes && (
+            <div className="card">
+              <Bi id="practiceDoneHeading" as="h2" />
+              <BiValue value={strings.practiceDoneHint} as="p" className="hint" />
+              <form onSubmit={handlePracticeDone}>
+                <label>
+                  <Bi id="practiceDoneNoteField" />
+                  <textarea name="note" rows={3} minLength={2} maxLength={1000} required onChange={clearCustomValidity} onInvalid={bilingualInvalidHandler} />
+                </label>
+                <label>
+                  <Bi id="practiceDonePhotosField" />
+                  <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={practiceBusy} />
+                </label>
+                <button type="submit" disabled={practiceBusy}>
+                  {practiceBusy ? <BiValue value={strings.practiceDoneSending} /> : <Bi id="practiceDoneButton" />}
+                </button>
+                {practiceSent && <BiValue value={strings.practiceDoneSent} as="p" className="hint" />}
+              </form>
             </div>
           )}
 

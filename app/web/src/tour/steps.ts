@@ -106,8 +106,8 @@ export const TOURS: Record<Audience, TourStep[]> = {
     },
     {
       target: '/cases',
-      en: 'My cases: take photos of a problem in your field, tap the symptoms or speak, and an expert will answer. A wrong photo can be removed with its ✕. Members only.',
-      te: 'నా కేసులు: మీ పొలంలోని సమస్య ఫోటోలు తీయండి, లక్షణాలను తాకండి లేదా మాట్లాడండి, నిపుణుడు సమాధానం ఇస్తారు. తప్పు ఫోటోను దాని ✕ తో తొలగించవచ్చు. సభ్యులకు మాత్రమే.',
+      en: 'My cases: take photos of a problem in your field, tap the symptoms or speak, and an expert will answer. A wrong photo can be removed with its ✕. After the expert answers, tell them what you did with “I have done this”. Members only.',
+      te: 'నా కేసులు: మీ పొలంలోని సమస్య ఫోటోలు తీయండి, లక్షణాలను తాకండి లేదా మాట్లాడండి, నిపుణుడు సమాధానం ఇస్తారు. తప్పు ఫోటోను దాని ✕ తో తొలగించవచ్చు. నిపుణుడు సమాధానం ఇచ్చాక “నేను ఇది చేశాను” తో మీరు ఏమి చేశారో చెప్పండి. సభ్యులకు మాత్రమే.',
     },
     {
       target: '/knowledge',
@@ -171,7 +171,7 @@ export const TOURS: Record<Audience, TourStep[]> = {
 
   EXPERT: [
     { en: 'Welcome! This tour shows where your work is.', te: 'స్వాగతం! మీ పని ఎక్కడ ఉందో ఈ టూర్ చూపిస్తుంది.' },
-    { target: '/expert/cases', en: 'Cases assigned to you. Open one to see everything the farmer gave — parcel address, size, location, crops with age, problem and photos — then set the right category and answer.', te: 'మీకు కేటాయించిన కేసులు. ఒకటి తెరవండి: రైతు ఇచ్చిన అన్నీ — స్థలం చిరునామా, పరిమాణం, ప్రదేశం, వయస్సుతో పంటలు, సమస్య, ఫోటోలు — కనిపిస్తాయి; తర్వాత సరైన వర్గాన్ని సెట్ చేసి సమాధానం ఇవ్వండి.' },
+    { target: '/expert/cases', en: 'Cases assigned to you. Open one to see everything the farmer gave — parcel address, size, location, crops with age, problem and photos — then set the right category and answer — you can speak your answer with the microphone.', te: 'మీకు కేటాయించిన కేసులు. ఒకటి తెరవండి: రైతు ఇచ్చిన అన్నీ — స్థలం చిరునామా, పరిమాణం, ప్రదేశం, వయస్సుతో పంటలు, సమస్య, ఫోటోలు — కనిపిస్తాయి; తర్వాత సరైన వర్గాన్ని సెట్ చేసి సమాధానం ఇవ్వండి — మైక్రోఫోన్‌తో సమాధానాన్ని మాట్లాడవచ్చు.' },
     { target: '/expert/articles', en: 'Articles drafted from solved cases. Edit, then submit them for review.', te: 'పరిష్కరించిన కేసుల నుండి రూపొందించిన వ్యాసాలు. సవరించి, సమీక్ష కోసం సమర్పించండి.' },
     { target: '/expert/credentials', en: 'Your qualifications: submit them so an Administrator can verify you.', te: 'మీ అర్హతలు: అడ్మినిస్ట్రేటర్ మిమ్మల్ని ధృవీకరించడానికి వాటిని సమర్పించండి.' },
     BELL,

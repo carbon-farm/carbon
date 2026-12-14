@@ -274,8 +274,8 @@ export const FAQS: Faq[] = [
     q: { en: 'What is the UTR and where do I find it?', te: 'UTR అంటే ఏమిటి, ఎక్కడ దొరుకుతుంది?' },
     a: [
       {
-        en: 'The UTR (also called UPI reference or transaction ID) is the 12-digit number your UPI app shows after a payment — open the payment in your app’s history. Type it exactly. The same UTR cannot be used twice.',
-        te: 'UTR (UPI రిఫరెన్స్ లేదా ట్రాన్సాక్షన్ ID అని కూడా అంటారు) అంటే చెల్లింపు తర్వాత మీ UPI యాప్ చూపించే 12 అంకెల నంబర్ — యాప్ హిస్టరీలో ఆ చెల్లింపును తెరవండి. దాన్ని ఖచ్చితంగా టైప్ చేయండి. ఒకే UTRని రెండుసార్లు వాడలేరు.',
+        en: 'The UTR (also called UPI reference or transaction ID) is the 12-digit number your UPI app shows after a payment — open the payment in your app’s history. Type it exactly. The same UTR cannot be used twice. It is not an OTP: never tell anyone an OTP or your UPI PIN, we never ask for them.',
+        te: 'UTR (UPI రిఫరెన్స్ లేదా ట్రాన్సాక్షన్ ID అని కూడా అంటారు) అంటే చెల్లింపు తర్వాత మీ UPI యాప్ చూపించే 12 అంకెల నంబర్ — యాప్ హిస్టరీలో ఆ చెల్లింపును తెరవండి. దాన్ని ఖచ్చితంగా టైప్ చేయండి. ఒకే UTRని రెండుసార్లు వాడలేరు. ఇది OTP కాదు: OTP లేదా UPI PIN ను ఎవరికీ చెప్పకండి, మేము వాటిని ఎప్పుడూ అడగము.',
       },
     ],
     keywords: ['what is utr', 'where utr', 'find utr', 'utr number', 'utr అంటే', 'utr', 'reference number', 'transaction id', 'transaction number', 'upi reference', 'ref no', 'రిఫరెన్స్', 'ట్రాన్సాక్షన్'],
@@ -419,8 +419,8 @@ export const FAQS: Faq[] = [
     q: { en: 'How do I ask an expert about a problem in my field?', te: 'నా పొలంలోని సమస్య గురించి నిపుణుడిని ఎలా అడగాలి?' },
     a: [
       {
-        en: 'Open My cases → New case (or tap “Photo your problem” on the shop home). First take up to 6 photos, then tap the symptoms you see — or speak or type a few words — and choose your land and the crop. Say how you have farmed the land so far (chemical, organic, natural farming, or transitioning to organic). You do not need to pick a problem category — the moderator sorts that. A moderator passes it to the right expert. You get a bell notification when they answer, and you can reply if they need more detail.',
-        te: 'నా కేసులు → కొత్త కేసు తెరవండి (లేదా షాప్ హోమ్‌లో “సమస్య ఫోటో తీయండి” తాకండి). మొదట 6 వరకు ఫోటోలు తీయండి, తర్వాత మీకు కనిపించే లక్షణాలను తాకండి — లేదా కొన్ని మాటలు మాట్లాడండి లేదా టైప్ చేయండి — మీ భూమి, పంటను ఎంచుకోండి. ఇప్పటి వరకు ఈ భూమిలో ఎలా సాగు చేశారో (రసాయనిక, సేంద్రియ, ప్రకృతి, లేదా సేంద్రియ మార్పు దిశగా) చెప్పండి. సమస్య వర్గాన్ని ఎంచుకోవాల్సిన అవసరం లేదు — మోడరేటర్ దాన్ని నిర్ణయిస్తారు. మోడరేటర్ దాన్ని సరైన నిపుణుడికి పంపుతారు. వారు సమాధానం ఇచ్చినప్పుడు బెల్ నోటిఫికేషన్ వస్తుంది; మరిన్ని వివరాలు అడిగితే మీరు బదులివ్వవచ్చు.',
+        en: 'Open My cases → New case (or tap “Photo your problem” on the shop home). First take up to 6 photos, then tap the symptoms you see — or speak or type a few words — and choose your land and the crop. Say how you have farmed the land so far (chemical, organic, natural farming, or transforming to OCF organic from one of those). You do not need to pick a problem category — the moderator sorts that. A moderator passes it to the right expert. You get a bell notification when they answer, and you can reply if they need more detail.',
+        te: 'నా కేసులు → కొత్త కేసు తెరవండి (లేదా షాప్ హోమ్‌లో “సమస్య ఫోటో తీయండి” తాకండి). మొదట 6 వరకు ఫోటోలు తీయండి, తర్వాత మీకు కనిపించే లక్షణాలను తాకండి — లేదా కొన్ని మాటలు మాట్లాడండి లేదా టైప్ చేయండి — మీ భూమి, పంటను ఎంచుకోండి. ఇప్పటి వరకు ఈ భూమిలో ఎలా సాగు చేశారో (రసాయనిక, సేంద్రియ, ప్రకృతి, లేదా వాటిలో ఒకదాని నుండి OCF సేంద్రియానికి మారుతున్నారా) చెప్పండి. సమస్య వర్గాన్ని ఎంచుకోవాల్సిన అవసరం లేదు — మోడరేటర్ దాన్ని నిర్ణయిస్తారు. మోడరేటర్ దాన్ని సరైన నిపుణుడికి పంపుతారు. వారు సమాధానం ఇచ్చినప్పుడు బెల్ నోటిఫికేషన్ వస్తుంది; మరిన్ని వివరాలు అడిగితే మీరు బదులివ్వవచ్చు.',
       },
     ],
     keywords: ['నిపుణుడిని ఎలా అడగాలి', 'పొలంలోని సమస్య', 'case', 'cases', 'ask expert', 'ask an expert', 'crop problem', 'disease', 'pest', 'problem in my field', 'advice', 'photo', 'కేసు', 'నిపుణుడు', 'పంట సమస్య', 'తెగులు', 'సలహా', 'samasya'],
@@ -1061,6 +1061,30 @@ export const FAQS: Faq[] = [
     ],
     keywords: ['answer case', 'cases', 'qualification', 'credentials', 'article', 'draft', 'కేసు', 'సమాధానం', 'వ్యాసం'],
     link: { to: '/expert/cases', label: { en: 'My cases', te: 'నా కేసులు' } },
+  },
+  {
+    id: 'practice-done',
+    audience: MEMBER,
+    q: { en: 'How do I tell the expert I have done what they advised?', te: 'నిపుణుడు చెప్పినది నేను చేశానని ఎలా చెప్పాలి?' },
+    a: [
+      {
+        en: 'Open the case once the expert has answered. Under their advice, write what you did and when, add new photos of the crop if you have them, and tap “I have done this”. The expert gets a notification and it is added to “What has been said on this case”. You can do it as many times as you need; tap “This solved my problem” when it is fixed.',
+        te: 'నిపుణుడు సమాధానం ఇచ్చిన తర్వాత కేసును తెరవండి. ఆయన సలహా కింద మీరు ఏమి చేశారో, ఎప్పుడో రాయండి, పంట కొత్త ఫోటోలు ఉంటే జోడించి, “నేను ఇది చేశాను” తాకండి. నిపుణుడికి నోటిఫికేషన్ వెళ్తుంది, “ఈ కేసులో ఇప్పటివరకు చెప్పినవి”లో చేరుతుంది. అవసరమైనన్ని సార్లు చేయవచ్చు; సమస్య పరిష్కారమైనప్పుడు “ఇది నా సమస్యను పరిష్కరించింది” తాకండి.',
+      },
+    ],
+    keywords: ['practice done', 'i did it', 'i have done', 'did what expert said', 'followed advice', 'sprayed', 'applied', 'update expert', 'new photos after advice', 'tell the expert', 'tell expert', 'did what they advised', 'have done what', 'నేను చేశాను', 'సలహా పాటించాను', 'చేశాను', 'చేశాన', 'నిపుణుడు చెప్పినది', 'కొత్త ఫోటోలు'],
+  },
+  {
+    id: 'expert-voice-answer',
+    audience: ['EXPERT'],
+    q: { en: 'Can I speak my answer instead of typing it?', te: 'సమాధానాన్ని టైప్ చేయడానికి బదులు చెప్పవచ్చా?' },
+    a: [
+      {
+        en: 'Yes. On a case you are working on, under the answer box, press the microphone, speak in Telugu or English, check the words it heard (you can edit them), and press “Use this”. The words are added to your answer; then press Send answer. Only the words are sent, not the recording. If your browser has no microphone button there, use the microphone key on your phone keyboard.',
+        te: 'అవును. మీరు పని చేస్తున్న కేసులో సమాధానం పెట్టె కింద మైక్రోఫోన్ నొక్కి, తెలుగు లేదా ఇంగ్లీషులో మాట్లాడి, అది విన్న మాటలను చూసి (సవరించవచ్చు), “ఉపయోగించు” నొక్కండి. ఆ మాటలు మీ సమాధానంలో చేరతాయి; తర్వాత సమాధానం పంపండి నొక్కండి. మాటలు మాత్రమే వెళ్తాయి, రికార్డింగ్ కాదు. మీ బ్రౌజర్‌లో అక్కడ మైక్రోఫోన్ బటన్ లేకపోతే, మీ ఫోన్ కీబోర్డ్‌లోని మైక్రోఫోన్ కీని వాడండి.',
+      },
+    ],
+    keywords: ['voice', 'speak answer', 'microphone', 'dictate', 'talk instead of typing', 'voice message', 'speech to text', 'speak my answer', 'instead of typing', 'మైక్రోఫోన్', 'మాట్లాడి', 'వాయిస్', 'టైప్ చేయడానికి బదులు', 'సమాధానాన్ని'],
   },
   {
     id: 'expert-history',

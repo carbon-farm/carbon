@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CaseHistory } from '../components/CaseHistory';
+import { VoiceInput } from '../components/VoiceInput';
 import { CaseFacts } from '../components/CaseFacts';
 import { CaseCategoryEditor } from '../components/CaseCategoryEditor';
 import { Link, useParams } from 'react-router-dom';
@@ -17,6 +18,7 @@ export function ExpertCaseDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [answerText, setAnswerText] = useState('');
 
   useEffect(() => {
     if (!session || !id) return;
@@ -171,13 +173,19 @@ export function ExpertCaseDetailPage() {
                     <Bi id="resolutionNotesField" />
                     <textarea
                       name="resolutionNotes"
-                      onChange={clearCustomValidity}
+                      value={answerText}
+                      onChange={(e) => {
+                        clearCustomValidity(e);
+                        setAnswerText(e.target.value);
+                      }}
                       onInvalid={bilingualInvalidHandler}
                       minLength={5}
                       rows={4}
                       required
                     />
                   </label>
+                  <BiValue value={strings.expertVoiceHint} as="p" className="hint" />
+                  <VoiceInput onText={(t) => setAnswerText((d) => (d ? `${d} ${t}` : t))} />
                   <button type="submit" disabled={busy}>
                     {busy ? <BiValue value={strings.answering} /> : <Bi id="answerCaseButton" />}
                   </button>

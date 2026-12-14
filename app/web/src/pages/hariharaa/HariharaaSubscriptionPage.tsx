@@ -212,6 +212,7 @@ export function HariharaaSubscriptionPage() {
                       <Bi id="hariharaaPaymentReferenceField" />
                       <input name="utr" required minLength={6} maxLength={40} onInvalid={bilingualInvalidHandler} onChange={clearCustomValidity} />
                     </label>
+                    <BiValue value={strings.hariharaaPaymentReferenceHint} as="p" className="hint" />
                     <label>
                       <Bi id="hariharaaNoteField" />
                       <textarea name="note" rows={2} />

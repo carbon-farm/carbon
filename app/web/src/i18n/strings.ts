@@ -958,7 +958,7 @@ const stringsDef = {
     en: 'This part needs an active membership. Pay to unlock checkout and all farm-advice features (cases, knowledge, courses, soil testing).',
     te: 'ఈ భాగానికి యాక్టివ్ సభ్యత్వం అవసరం. చెక్అవుట్ మరియు అన్ని వ్యవసాయ సలహా సౌకర్యాలు (కేసులు, జ్ఞానం, కోర్సులు, మట్టి పరీక్ష) అన్‌లాక్ చేయడానికి చెల్లించండి.',
   },
-  membershipLockedButton: { en: 'Unlock with membership', te: 'సభ్యత్వంతో అన్‌లాక్ చేయండి' },
+  membershipLockedButton: { en: 'Unlock by paying the membership fee', te: 'సభ్యత్వ రుసుము చెల్లించి అన్‌లాక్ చేయండి' },
   membersAdminNavTitle: { en: 'Members & free access', te: 'సభ్యులు & ఉచిత ప్రాప్యత' },
   membersAdminTitle: { en: 'Members', te: 'సభ్యులు' },
   membersAdminHint: {
@@ -1376,6 +1376,26 @@ const stringsDef = {
   historyFollowUpAnswered: { en: 'Farmer replied', te: 'రైతు బదులిచ్చారు' },
   historyAnswered: { en: 'Expert’s advice', te: 'నిపుణుడి సలహా' },
   historyDisputed: { en: 'Farmer disputed the advice — asked for another look', te: 'రైతు సలహాను వివాదాస్పదం చేశారు — మళ్ళీ చూడమని కోరారు' },
+  historyPracticeDone: { en: 'Farmer did what was advised', te: 'రైతు సలహా ప్రకారం చేశారు' },
+  practiceDoneHeading: { en: 'Tell the expert what you have done', te: 'మీరు ఏమి చేశారో నిపుణుడికి చెప్పండి' },
+  practiceDoneHint: {
+    en: 'When you have done what the expert advised, write a few words and add new photos of the crop. The expert is told. You can do this more than once.',
+    te: 'నిపుణుడు చెప్పినది మీరు చేసిన తర్వాత, కొన్ని మాటలు రాసి పంట కొత్త ఫోటోలు జోడించండి. నిపుణుడికి తెలియజేయబడుతుంది. దీన్ని ఒకటి కంటే ఎక్కువసార్లు చేయవచ్చు.',
+  },
+  practiceDoneNoteField: { en: 'What did you do, and when?', te: 'మీరు ఏమి చేశారు, ఎప్పుడు?' },
+  practiceDonePhotosField: { en: 'New photos (optional)', te: 'కొత్త ఫోటోలు (ఐచ్ఛికం)' },
+  practiceDoneButton: { en: 'I have done this', te: 'నేను ఇది చేశాను' },
+  practiceDoneSending: { en: 'Sending…', te: 'పంపుతోంది…' },
+  practiceDoneSent: { en: 'Sent to the expert. Thank you.', te: 'నిపుణుడికి పంపబడింది. ధన్యవాదాలు.' },
+  couldNotSendPracticeDone: { en: 'Could not send this.', te: 'దీన్ని పంపలేకపోయాము.' },
+  expertVoiceHint: {
+    en: 'You can speak your answer instead of typing: press the microphone, speak, check the words, then press Use this.',
+    te: 'టైప్ చేయడానికి బదులుగా మీ సమాధానాన్ని చెప్పవచ్చు: మైక్రోఫోన్ నొక్కి, మాట్లాడి, మాటలను చూసి, ఉపయోగించు నొక్కండి.',
+  },
+  hariharaaPaymentReferenceHint: {
+    en: 'This is the UTR or reference number your UPI app shows after you pay (usually 12 digits). Never tell anyone an OTP or your UPI PIN: we never ask for them.',
+    te: 'చెల్లించిన తర్వాత మీ UPI యాప్ చూపే UTR లేదా రిఫరెన్స్ నంబర్ ఇది (సాధారణంగా 12 అంకెలు). OTP లేదా UPI PIN ను ఎవరికీ చెప్పకండి: మేము వాటిని ఎప్పుడూ అడగము.',
+  },
   historyConfirmed: { en: 'Farmer confirmed it worked — case closed', te: 'రైతు అది పనిచేసిందని ధృవీకరించారు — కేసు మూసివేయబడింది' },
   adviceForYourHint: {
     en: 'Advice for the crops on your parcels, and advice from your own cases.',

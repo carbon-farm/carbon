@@ -194,6 +194,7 @@ enum CaseEventKind {
   ANSWERED
   DISPUTED
   CONFIRMED
+  PRACTICE_DONE
 }
 
 model CaseEvent {

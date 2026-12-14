@@ -76,7 +76,7 @@ export interface CaseEvent {
   id: string;
   caseId: string;
   caseNumber: string | null;
-  kind: 'SUBMITTED' | 'ASSIGNED' | 'FOLLOW_UP_ASKED' | 'FOLLOW_UP_ANSWERED' | 'ANSWERED' | 'DISPUTED' | 'CONFIRMED';
+  kind: 'SUBMITTED' | 'ASSIGNED' | 'FOLLOW_UP_ASKED' | 'FOLLOW_UP_ANSWERED' | 'ANSWERED' | 'DISPUTED' | 'CONFIRMED' | 'PRACTICE_DONE';
   text: string | null;
   createdAt: string;
   actorName: string | null;
@@ -122,6 +122,10 @@ export function submitCase(token: string, id: string) {
 
 export function respondToFollowUp(token: string, id: string, answer: string) {
   return apiRequest<Case>(`/cases/${id}/respond-followup`, { method: 'POST', body: { answer }, token });
+}
+
+export function recordPracticeDone(token: string, id: string, note: string, photos: number) {
+  return apiRequest<Case>(`/cases/${id}/practice-done`, { method: 'POST', body: { note, photos }, token });
 }
 
 export function confirmCase(token: string, id: string) {
