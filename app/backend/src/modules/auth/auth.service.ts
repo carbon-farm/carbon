@@ -136,7 +136,7 @@ export class AuthService {
     });
     if (!user || !(await bcrypt.compare(dto.password, user.passwordHash))) {
       this.noteLoginFailure(dto.mobileNumber);
-      throw new UnauthorizedException(bi('Invalid mobile number or password', 'తప్పు మొబైల్ నంబర్ లేదా పాస్‌వర్డ్'));
+      throw new UnauthorizedException(bi('Invalid mobile number or password. New here? Please create an account first.', 'తప్పు మొబైల్ నంబర్ లేదా పాస్‌వర్డ్. కొత్తవారా? ముందుగా ఖాతాను సృష్టించండి.'));
     }
     this.loginFailures.delete(dto.mobileNumber);
     if (!user.isActive) {

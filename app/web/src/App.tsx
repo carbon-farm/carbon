@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
+import { OpeningAnimation } from './components/OpeningAnimation';
 import { MembershipProvider } from './auth/MembershipContext';
 import { OpenRoute, ProtectedRoute } from './components/ProtectedRoute';
 import { LandingPage } from './pages/LandingPage';
@@ -46,6 +47,7 @@ const OrdersPage = lazy(() => import('./pages/OrdersPage').then((m) => ({ defaul
 const OrderDetailPage = lazy(() => import('./pages/OrderDetailPage').then((m) => ({ default: m.OrderDetailPage })));
 const VendorDashboardPage = lazy(() => import('./pages/VendorDashboardPage').then((m) => ({ default: m.VendorDashboardPage })));
 const ProductEditPage = lazy(() => import('./pages/ProductEditPage').then((m) => ({ default: m.ProductEditPage })));
+const AdminBookingsPage = lazy(() => import('./pages/AdminBookingsPage').then((m) => ({ default: m.AdminBookingsPage })));
 const VendorApprovalsPage = lazy(() => import('./pages/VendorApprovalsPage').then((m) => ({ default: m.VendorApprovalsPage })));
 const ProductsManagePage = lazy(() => import('./pages/ProductsManagePage').then((m) => ({ default: m.ProductsManagePage })));
 const OrdersManagePage = lazy(() => import('./pages/OrdersManagePage').then((m) => ({ default: m.OrdersManagePage })));
@@ -89,6 +91,7 @@ function HelpChatUnlessBoard() {
 export function App() {
   return (
     <AuthProvider>
+      <OpeningAnimation />
       <BrowserRouter>
         <MembershipProvider>
         <PageTracker />
@@ -441,6 +444,14 @@ export function App() {
             element={
               <ProtectedRoute roles={['VENDOR', 'ADMINISTRATOR']}>
                 <ProductEditPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/bookings"
+            element={
+              <ProtectedRoute roles={['ADMINISTRATOR', 'MODERATOR']}>
+                <AdminBookingsPage />
               </ProtectedRoute>
             }
           />

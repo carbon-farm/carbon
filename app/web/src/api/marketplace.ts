@@ -56,6 +56,8 @@ export interface Product {
   vendorId: string | null;
   vendor: { id: string; businessName: string } | null;
   isActive: boolean;
+  // A booking-type product (e.g. GLT): shown with a crop form instead of Add to cart.
+  requiresBookingDetails?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -252,7 +254,7 @@ export function getProduct(token: string, id: string) {
 export function updateProduct(
   token: string,
   id: string,
-  data: Partial<{ name: string; description: string; price: number; unit: string; categoryId: string; isActive: boolean; lowStockAt: number | null }>,
+  data: Partial<{ name: string; description: string; price: number; unit: string; categoryId: string; isActive: boolean; lowStockAt: number | null; requiresBookingDetails: boolean }>,
 ) {
   return apiRequest<Product>(`/marketplace/products/${id}`, { method: 'PATCH', body: data, token });
 }

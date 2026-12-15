@@ -1087,6 +1087,42 @@ export const FAQS: Faq[] = [
     keywords: ['voice', 'speak answer', 'microphone', 'dictate', 'talk instead of typing', 'voice message', 'speech to text', 'speak my answer', 'instead of typing', 'మైక్రోఫోన్', 'మాట్లాడి', 'వాయిస్', 'టైప్ చేయడానికి బదులు', 'సమాధానాన్ని'],
   },
   {
+    id: 'expert-voice-message',
+    audience: ['EXPERT'],
+    q: { en: 'Can I send the farmer a voice message instead of text?', te: 'రైతుకు టెక్స్ట్‌కు బదులు వాయిస్ సందేశం పంపవచ్చా?' },
+    a: [
+      {
+        en: 'Yes. On a case you are working on, find “Record a voice message”, press Start recording, speak, press Stop, listen, then press Send voice message. The farmer is notified and hears your recording in “What has been said on this case”. You can then press Send answer without typing anything. To ring the farmer, tap the number shown under their name at the top of the case.',
+        te: 'అవును. మీరు పని చేస్తున్న కేసులో “వాయిస్ సందేశాన్ని రికార్డ్ చేయండి” చూసి, రికార్డింగ్ ప్రారంభించండి నొక్కి, మాట్లాడి, ఆపండి నొక్కి, విని, వాయిస్ సందేశం పంపండి నొక్కండి. రైతుకు నోటిఫికేషన్ వెళ్తుంది, “ఈ కేసులో ఇప్పటివరకు చెప్పినవి”లో మీ రికార్డింగ్ వింటారు. తర్వాత ఏమీ టైప్ చేయకుండానే సమాధానం పంపండి నొక్కవచ్చు. రైతుకు ఫోన్ చేయడానికి కేసు పైన వారి పేరు కింద ఉన్న నంబర్‌ను నొక్కండి.',
+      },
+    ],
+    keywords: ['voice message', 'record voice', 'send voice', 'record a voice', 'whatsapp voice', 'call the farmer', 'farmer phone', 'farmer contact', 'farmer number', 'వాయిస్ సందేశం', 'రికార్డ్', 'రైతు నంబర్', 'ఫోన్ చేయ'],
+  },
+  {
+    id: 'glt-booking',
+    audience: MEMBER,
+    q: { en: 'How do I book GLT or a similar service?', te: 'GLT లేదా అలాంటి సేవను ఎలా బుక్ చేయాలి?' },
+    a: [
+      {
+        en: 'Open the product in the Shop. Booking products show a form instead of Add to cart. If you have a crop now, choose “I have a crop now” and fill the crop name, its age, the variety and the extent, and add photos. If you have no crop yet, choose “No crop yet — I am planning”. Press Send booking request; our team will call you on your registered number.',
+        te: 'షాప్‌లో ఉత్పత్తిని తెరవండి. బుకింగ్ ఉత్పత్తులకు కార్ట్‌లో వేయడానికి బదులు ఒక ఫారం ఉంటుంది. ఇప్పుడు పంట ఉంటే “నా దగ్గర ఇప్పుడు పంట ఉంది” ఎంచుకుని పంట పేరు, వయసు, రకం, విస్తీర్ణం నింపి ఫోటోలు జోడించండి. ఇంకా పంట లేకపోతే “ఇంకా పంట లేదు — ప్రణాళిక వేస్తున్నాను” ఎంచుకోండి. బుకింగ్ అభ్యర్థన పంపండి నొక్కండి; మా బృందం మీ నమోదిత నంబర్‌కు ఫోన్ చేస్తుంది.',
+      },
+    ],
+    keywords: ['glt', 'glt booking', 'book glt', 'booking', 'book a service', 'book service', 'booking form', 'bookings', 'బుకింగ్', 'బుక్ చేయ', 'జిఎల్‌టి'],
+  },
+  {
+    id: 'booking-requests-admin',
+    audience: ['ADMINISTRATOR', 'MODERATOR'],
+    q: { en: 'Where do I see GLT booking requests, and how do I make a product bookable?', te: 'GLT బుకింగ్ అభ్యర్థనలను ఎక్కడ చూడాలి, ఉత్పత్తిని బుక్ చేయదగినదిగా ఎలా చేయాలి?' },
+    a: [
+      {
+        en: 'Requests are in Shop → Booking requests: search, filter by type and sort by any column; tap the phone number to call the member. To make a product bookable, open it (Shop → Products), tick “Booking product” and save; members then see the crop form instead of Add to cart.',
+        te: 'అభ్యర్థనలు షాప్ → బుకింగ్ అభ్యర్థనలలో ఉంటాయి: వెతకండి, రకం ప్రకారం ఫిల్టర్ చేయండి, ఏ నిలువు వరుసతోనైనా క్రమబద్ధీకరించండి; సభ్యునికి ఫోన్ చేయడానికి నంబర్ నొక్కండి. ఉత్పత్తిని బుక్ చేయదగినదిగా చేయడానికి దానిని తెరిచి (షాప్ → ఉత్పత్తులు) “బుకింగ్ ఉత్పత్తి” టిక్ చేసి సేవ్ చేయండి; అప్పుడు సభ్యులకు కార్ట్‌కు బదులు పంట ఫారం కనిపిస్తుంది.',
+      },
+    ],
+    keywords: ['booking requests', 'glt requests', 'bookable', 'booking product', 'make a product bookable', 'బుకింగ్ అభ్యర్థనలు', 'బుకింగ్ ఉత్పత్తి'],
+  },
+  {
     id: 'expert-history',
     audience: ['EXPERT', 'MODERATOR'],
     q: { en: 'Where can I see what I advised earlier on a case the farmer disputed?', te: 'రైతు వివాదం చేసిన కేసులో నేను ముందు ఏమి సలహా ఇచ్చానో ఎక్కడ చూడాలి?' },

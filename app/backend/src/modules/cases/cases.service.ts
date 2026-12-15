@@ -71,6 +71,7 @@ export class CasesService {
       caseNumber: numberOf.get(e.caseId) ?? null,
       kind: e.kind,
       text: e.text,
+      mediaUrl: e.mediaUrl,
       createdAt: e.createdAt,
       actorName: e.actorId ? byId.get(e.actorId)?.name ?? null : null,
       actorRole: e.actorId ? byId.get(e.actorId)?.role ?? null : null,
@@ -439,6 +440,27 @@ export class CasesService {
     return updated;
   }
 
+  // Expert: a recorded voice message for the farmer, kept on the case history (testers 15/12: "send
+  // a voice message like WhatsApp instead of converting it to text"). The expert still answers the
+  // case with the Answer button; the farmer hears the recording in the case history.
+  async addExpertVoice(caseId: string, expertId: string, file: Express.Multer.File): Promise<{ mediaUrl: string }> {
+    const existing = await this.getOwnedByExpert(caseId, expertId);
+    this.assertStatus(existing, [CaseStatus.EXPERT_WORKING], 'send a voice message on');
+    const mediaUrl = await this.uploads.uploadCaseVoice(caseId, file);
+    await this.prisma.caseEvent.create({
+      data: { caseId, kind: CaseEventKind.EXPERT_VOICE, actorId: expertId, text: null, mediaUrl },
+    });
+    await this.audit.log({ actorId: expertId, action: 'case.voice', entityType: 'Case', entityId: caseId });
+    await this.notifications.create(
+      existing.farmerId,
+      'case.voice',
+      bi('The expert sent you a voice message', 'నిపుణుడు మీకు వాయిస్ సందేశం పంపారు'),
+      bi(`${existing.caseNumber ?? 'Your case'}: tap to listen`, `${existing.caseNumber ?? 'మీ కేసు'}: వినడానికి నొక్కండి`),
+      `/cases/${caseId}`,
+    );
+    return { mediaUrl };
+  }
+
   // Farmer: ANSWERED -> FARMER_CONFIRMED -> CLOSED (Resolved). Charter models
   // Farmer Confirmed as a real state, but nothing else happens there — it
   // closes in the same transaction rather than waiting on a second action
@@ -637,7 +659,14 @@ export class CasesService {
     if (!isOwnerFarmer && !isAssignedExpert && !isStaff) {
       throw new ForbiddenException(bi('You do not have access to this case', 'మీకు ఈ కేసుకు ప్రాప్యత లేదు'));
     }
-    return found;
+    // The expert working the case (and staff) can see who the farmer is and ring them (testers,
+    // 15/12). The farmer already knows their own details, so they are not sent back to them.
+    if (isOwnerFarmer) return found;
+    const farmer = await this.prisma.user.findUnique({
+      where: { id: found.farmerId },
+      select: { name: true, mobileNumber: true, userCode: true },
+    });
+    return { ...found, farmerContact: farmer ?? null };
   }
 
   private async getOrThrow(caseId: string): Promise<Case> {

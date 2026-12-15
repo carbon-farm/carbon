@@ -63,6 +63,7 @@ export function ProductEditPage() {
           unit: String(data.get('unit') ?? ''),
           // an empty box puts the product back on the shop-wide default
           lowStockAt: String(data.get('lowStockAt') ?? '').trim() === '' ? null : Number(data.get('lowStockAt')),
+          requiresBookingDetails: data.get('requiresBookingDetails') === 'on',
           // stock is changed in the Stock panel below (recorded), never by overwriting it here
           ...(String(data.get('categoryId') ?? '') ? { categoryId: String(data.get('categoryId')) } : {}),
         }),
@@ -157,6 +158,10 @@ export function ProductEditPage() {
                 <small className="hint">
                   <Bi id="lowStockAtHint" />
                 </small>
+              </label>
+              <label className="checkbox-label">
+                <input type="checkbox" name="requiresBookingDetails" defaultChecked={!!product.requiresBookingDetails} />
+                <Bi id="requiresBookingField" />
               </label>
               <label>
                 <Bi id="categoryLabel" />

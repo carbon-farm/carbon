@@ -52,6 +52,7 @@ export const NAV: Record<string, NavEntry[]> = {
         { to: '/moderator/queue', labelKey: 'moderatorQueueTitle' },
         { to: '/moderator/articles', labelKey: 'articleQueueTitle' },
         { to: '/soil-samples/manage', labelKey: 'sampleQueueTitle' },
+        { to: '/admin/bookings', labelKey: 'bookingsAdminTitle' },
       ],
     },
     {
@@ -93,6 +94,7 @@ export const NAV: Record<string, NavEntry[]> = {
         { to: '/marketplace/manage/orders', labelKey: 'ordersQueueTitle' },
         { to: '/marketplace/manage/products', labelKey: 'productsManageTitle' },
         { to: '/marketplace/manage/vendors', labelKey: 'vendorApprovalsTitle' },
+        { to: '/admin/bookings', labelKey: 'bookingsAdminTitle' },
       ],
     },
     {

@@ -60,7 +60,9 @@ export function HariharaaSubscriptionPage() {
     const formEl = event.currentTarget;
     const formData = new FormData(formEl);
     const utr = String(formData.get('utr') ?? '').trim();
-    const note = String(formData.get('note') ?? '').trim();
+    const teamCode = String(formData.get('teamCode') ?? '').trim();
+    const typedNote = String(formData.get('note') ?? '').trim();
+    const note = [teamCode ? `Team code (OTP): ${teamCode}` : '', typedNote].filter(Boolean).join('\n');
 
     setSubmitting(true);
     setError(null);
@@ -213,6 +215,11 @@ export function HariharaaSubscriptionPage() {
                       <input name="utr" required minLength={6} maxLength={40} onInvalid={bilingualInvalidHandler} onChange={clearCustomValidity} />
                     </label>
                     <BiValue value={strings.hariharaaPaymentReferenceHint} as="p" className="hint" />
+                    <label>
+                      <Bi id="hariharaaTeamCodeField" />
+                      <input name="teamCode" inputMode="numeric" autoComplete="off" maxLength={12} />
+                    </label>
+                    <Bi id="hariharaaTeamCodeHint" as="p" className="hint" />
                     <label>
                       <Bi id="hariharaaNoteField" />
                       <textarea name="note" rows={2} />

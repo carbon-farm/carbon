@@ -217,6 +217,7 @@ export class MarketplaceService {
           stockQuantity: dto.stockQuantity,
           categoryId: dto.categoryId,
           lowStockAt: dto.lowStockAt ?? null,
+          requiresBookingDetails: dto.requiresBookingDetails ?? false,
           vendorId,
         },
         include: PRODUCT_INCLUDE,

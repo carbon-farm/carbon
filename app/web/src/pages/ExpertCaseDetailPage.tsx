@@ -1,12 +1,13 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CaseHistory } from '../components/CaseHistory';
 import { VoiceInput } from '../components/VoiceInput';
+import { VoiceRecorder } from '../components/VoiceRecorder';
 import { CaseFacts } from '../components/CaseFacts';
 import { CaseCategoryEditor } from '../components/CaseCategoryEditor';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { ApiError } from '../api/client';
-import { getCase, startWorkCase, requestFollowUpOnCase, answerCase, type Case } from '../api/cases';
+import { getCase, startWorkCase, requestFollowUpOnCase, answerCase, uploadExpertVoice, type Case } from '../api/cases';
 import { Bi, BiValue } from '../i18n/Bi';
 import { strings, caseStatusLabel } from '../i18n/strings';
 import { bilingualInvalidHandler, clearCustomValidity } from '../i18n/validation';
@@ -19,6 +20,8 @@ export function ExpertCaseDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [answerText, setAnswerText] = useState('');
+  const [questionText, setQuestionText] = useState('');
+  const [voiceCount, setVoiceCount] = useState(0);
 
   useEffect(() => {
     if (!session || !id) return;
@@ -72,7 +75,9 @@ export function ExpertCaseDetailPage() {
   async function handleAnswer(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!session || !theCase) return;
-    const resolutionNotes = String(new FormData(event.currentTarget).get('resolutionNotes') ?? '');
+    const typed = String(new FormData(event.currentTarget).get('resolutionNotes') ?? '').trim();
+    // a voice message already sent counts as the answer when nothing is typed
+    const resolutionNotes = typed || (voiceCount > 0 ? `${strings.voiceAnswerFallback.en} / ${strings.voiceAnswerFallback.te}` : '');
     setBusy(true);
     setError(null);
     try {
@@ -105,6 +110,19 @@ export function ExpertCaseDetailPage() {
             </div>
             {theCase.isPriority && <BiValue value={strings.priorityBadgeLabel} as="span" className="priority-badge" />}
 
+            {theCase.farmerContact && (
+              <div>
+                <div className="field-label"><Bi id="farmerContactLabel" /></div>
+                <div>
+                  <strong>{theCase.farmerContact.name}</strong> · {theCase.farmerContact.userCode}
+                </div>
+                <div>
+                  <a href={`tel:${theCase.farmerContact.mobileNumber}`}>{theCase.farmerContact.mobileNumber}</a>
+                </div>
+                <BiValue value={strings.farmerContactHint} as="p" className="hint" />
+              </div>
+            )}
+
             <CaseFacts theCase={theCase} />
             {theCase.status !== 'CLOSED' && <CaseCategoryEditor theCase={theCase} onChanged={setCase} />}
             {theCase.followUpQuestion && (
@@ -121,7 +139,7 @@ export function ExpertCaseDetailPage() {
             )}
           </div>
 
-          <CaseHistory caseId={theCase.id} version={theCase.status} />
+          <CaseHistory caseId={theCase.id} version={`${theCase.status}-${voiceCount}`} />
 
           {theCase.status === 'ASSIGNED' && (
             <div className="card">
@@ -153,18 +171,40 @@ export function ExpertCaseDetailPage() {
                     <Bi id="followUpQuestionField" />
                     <textarea
                       name="question"
-                      onChange={clearCustomValidity}
+                      value={questionText}
+                      onChange={(e) => {
+                        clearCustomValidity(e);
+                        setQuestionText(e.target.value);
+                      }}
                       onInvalid={bilingualInvalidHandler}
                       minLength={3}
                       rows={2}
                       required
                     />
                   </label>
+                  <VoiceInput onText={(t) => setQuestionText((d) => (d ? `${d} ${t}` : t))} />
                   <button type="submit" disabled={busy}>
                     {busy ? <BiValue value={strings.sending} /> : <Bi id="sendQuestionButton" />}
                   </button>
                 </form>
               </div>
+
+              <VoiceRecorder
+                busy={busy}
+                onSend={async (file) => {
+                  if (!session || !theCase) return;
+                  setBusy(true);
+                  setError(null);
+                  try {
+                    await uploadExpertVoice(session.accessToken, theCase.id, file);
+                    setVoiceCount((n) => n + 1);
+                  } catch (err) {
+                    setError(err instanceof ApiError ? err.message : `${strings.couldNotSendVoice.en} / ${strings.couldNotSendVoice.te}`);
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+              />
 
               <div className="card">
                 <Bi id="answerCaseHeading" as="h2" />
@@ -181,7 +221,7 @@ export function ExpertCaseDetailPage() {
                       onInvalid={bilingualInvalidHandler}
                       minLength={5}
                       rows={4}
-                      required
+                      required={voiceCount === 0}
                     />
                   </label>
                   <BiValue value={strings.expertVoiceHint} as="p" className="hint" />

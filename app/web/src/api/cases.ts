@@ -42,6 +42,8 @@ export interface Case {
   // Set when this case is a follow-up: "the earlier advice did not work".
   relatedCaseId: string | null;
   relatedCase?: { id: string; caseNumber: string | null } | null;
+  // Sent only to the assigned expert and staff, never back to the farmer.
+  farmerContact?: { name: string; mobileNumber: string; userCode: string } | null;
   problemDescription: string;
   evidenceNotes: string | null;
   evidenceMediaUrls: string[];
@@ -76,8 +78,10 @@ export interface CaseEvent {
   id: string;
   caseId: string;
   caseNumber: string | null;
-  kind: 'SUBMITTED' | 'ASSIGNED' | 'FOLLOW_UP_ASKED' | 'FOLLOW_UP_ANSWERED' | 'ANSWERED' | 'DISPUTED' | 'CONFIRMED' | 'PRACTICE_DONE';
+  kind: 'SUBMITTED' | 'ASSIGNED' | 'FOLLOW_UP_ASKED' | 'FOLLOW_UP_ANSWERED' | 'ANSWERED' | 'DISPUTED' | 'CONFIRMED' | 'PRACTICE_DONE' | 'EXPERT_VOICE';
   text: string | null;
+  // A recorded voice message (kind EXPERT_VOICE): the audio file's address.
+  mediaUrl?: string | null;
   createdAt: string;
   actorName: string | null;
   actorRole: string | null;
@@ -162,6 +166,10 @@ export function removeCaseEvidence(token: string, id: string, url: string) {
 
 export function setCaseCategory(token: string, id: string, categoryId: string) {
   return apiRequest<Case>(`/cases/${id}/category`, { method: 'PATCH', body: { categoryId }, token });
+}
+
+export function uploadExpertVoice(token: string, id: string, file: File) {
+  return apiUpload<{ mediaUrl: string }>(`/cases/${id}/voice`, file, token);
 }
 
 export function uploadCaseEvidence(token: string, id: string, file: File) {

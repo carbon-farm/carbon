@@ -42,6 +42,11 @@ export class CreateProductDto {
   @Min(0)
   @Max(MAX_STOCK)
   lowStockAt?: number;
+
+  // A booking-type product (e.g. a GLT visit): buyers fill in a crop form to book it.
+  @IsOptional()
+  @IsBoolean()
+  requiresBookingDetails?: boolean;
 }
 
 export class UpdateProductDto {
@@ -56,6 +61,7 @@ export class UpdateProductDto {
 
   @IsOptional() @IsUUID() categoryId?: string;
   @IsOptional() @IsBoolean() isActive?: boolean;
+  @IsOptional() @IsBoolean() requiresBookingDetails?: boolean;
   // null puts the product back on the shop-wide default.
   @IsOptional() @IsInt() @Min(0) @Max(MAX_STOCK) lowStockAt?: number | null;
 }

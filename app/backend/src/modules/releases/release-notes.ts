@@ -57,4 +57,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     ),
     linkPath: '/admin',
   },
+  {
+    id: '2026-12-15-booking-voice-opening',
+    title: bi('Update: GLT booking form, expert voice messages and farmer contact, opening animation', 'అప్‌డేట్: GLT బుకింగ్ ఫారం, నిపుణుల వాయిస్ సందేశాలు, రైతు సంప్రదింపు వివరాలు, ప్రారంభ యానిమేషన్'),
+    body: bi(
+      'A product can now be marked "Booking product" (Shop → Products → open it): members then fill a crop form (name, age, variety, extent, photos — or "no crop yet, planning") and you see every request in Shop → Booking requests. Experts see the farmer name, ID and a tap-to-call number on the case, can record a voice message for the farmer (the farmer hears it in the case history), and can speak the question box as well as the answer. The first time someone opens the app on a device a short Sri Matre Namaha opening plays, with a Skip button. Also: "Customer story" is now "Farmer story", the subscription button reads "Unlock my fee paid subscription by paying the fee" with an optional team code (OTP) box, and a wrong login now says to create an account.',
+      'ఒక ఉత్పత్తిని "బుకింగ్ ఉత్పత్తి"గా గుర్తించవచ్చు (షాప్ → ఉత్పత్తులు → తెరవండి): అప్పుడు సభ్యులు పంట ఫారం (పేరు, వయసు, రకం, విస్తీర్ణం, ఫోటోలు — లేదా "ఇంకా పంట లేదు, ప్రణాళిక") నింపుతారు; అన్ని అభ్యర్థనలు షాప్ → బుకింగ్ అభ్యర్థనలలో కనిపిస్తాయి. నిపుణులు కేసులో రైతు పేరు, ID, నొక్కి ఫోన్ చేసే నంబర్ చూస్తారు, రైతు కోసం వాయిస్ సందేశం రికార్డ్ చేయవచ్చు (రైతు కేసు చరిత్రలో వింటారు), ప్రశ్న పెట్టెను కూడా మాట్లాడి నింపవచ్చు. ఒక పరికరంలో యాప్‌ను మొదటిసారి తెరిచినప్పుడు శ్రీ మాత్రే నమః ప్రారంభ యానిమేషన్ వస్తుంది, దాటవేయి బటన్‌తో. అలాగే: "కస్టమర్ కథ" ఇప్పుడు "రైతు కథ", సభ్యత్వ బటన్ "ఫీజు చెల్లించి నా సభ్యత్వాన్ని అన్‌లాక్ చేయండి" అని ఉంటుంది, ఐచ్ఛిక బృంద కోడ్ (OTP) పెట్టె ఉంది, తప్పు లాగిన్ ఇప్పుడు ఖాతా సృష్టించమని చెబుతుంది.',
+    ),
+    linkPath: '/admin/bookings',
+  },
 ];

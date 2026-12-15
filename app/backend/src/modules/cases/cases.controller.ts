@@ -78,6 +78,13 @@ export class CasesController {
     return this.casesService.addEvidenceMedia(id, user.userId, file);
   }
 
+  @Roles(Role.EXPERT)
+  @Post(':id/voice')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX_FILE_SIZE_BYTES } }))
+  uploadVoice(@Param('id') id: string, @UploadedFile() file: Express.Multer.File, @CurrentUser() user: AuthenticatedUser) {
+    return this.casesService.addExpertVoice(id, user.userId, file);
+  }
+
   // POST rather than DELETE: the photo is named in the body, and addresses do not fit a URL path.
   @Roles(Role.MEMBER)
   @Post(':id/evidence/remove')

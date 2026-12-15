@@ -371,6 +371,28 @@ describe('CasesService', () => {
       expect(notifications.create).not.toHaveBeenCalled();
     });
 
+    it('addExpertVoice stores the recording on the history and tells the farmer', async () => {
+      const caseEvent = { create: jest.fn().mockResolvedValue({}) };
+      Object.assign(prisma, { caseEvent });
+      Object.assign(uploads, { uploadCaseVoice: jest.fn().mockResolvedValue('https://files/voice.webm') });
+      prisma.case.findUnique.mockResolvedValue(
+        buildCase({ status: CaseStatus.EXPERT_WORKING, farmerId: 'farmer-1', assignedExpertId: 'expert-1', caseNumber: 'CASE-1' }),
+      );
+      const result = await service.addExpertVoice('case-1', 'expert-1', { size: 10 } as Express.Multer.File);
+      expect(result.mediaUrl).toBe('https://files/voice.webm');
+      expect(caseEvent.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({ kind: 'EXPERT_VOICE', actorId: 'expert-1', mediaUrl: 'https://files/voice.webm' }),
+      });
+      expect(notifications.create).toHaveBeenCalledWith('farmer-1', 'case.voice', expect.anything(), expect.anything(), '/cases/case-1');
+    });
+
+    it('addExpertVoice is refused for another expert or once the case is not being worked on', async () => {
+      prisma.case.findUnique.mockResolvedValue(buildCase({ status: CaseStatus.EXPERT_WORKING, assignedExpertId: 'expert-1' }));
+      await expect(service.addExpertVoice('case-1', 'expert-2', {} as Express.Multer.File)).rejects.toBeInstanceOf(ForbiddenException);
+      prisma.case.findUnique.mockResolvedValue(buildCase({ status: CaseStatus.ANSWERED, assignedExpertId: 'expert-1' }));
+      await expect(service.addExpertVoice('case-1', 'expert-1', {} as Express.Multer.File)).rejects.toBeInstanceOf(BadRequestException);
+    });
+
     it('confirm closes the case as RESOLVED', async () => {
       prisma.case.findUnique.mockResolvedValue(buildCase({ status: CaseStatus.ANSWERED, farmerId: 'farmer-1' }));
       prisma.case.update.mockImplementation(({ data }) => Promise.resolve(buildCase({ ...data })));
@@ -486,6 +508,15 @@ describe('CasesService', () => {
       prisma.case.findUnique.mockResolvedValue(buildCase({ farmerId: 'farmer-1', assignedExpertId: 'expert-1' }));
       const result = await service.getById('case-1', { userId: 'mod-1', role: Role.MODERATOR });
       expect(result.id).toBe('case-1');
+    });
+
+    it('gives the assigned expert and staff the farmer contact, but never sends it back to the farmer', async () => {
+      prisma.user.findUnique.mockResolvedValue({ name: 'Ravi', mobileNumber: '9000000001', userCode: 'HHC-0001' });
+      prisma.case.findUnique.mockResolvedValue(buildCase({ farmerId: 'farmer-1', assignedExpertId: 'expert-1' }));
+      const forExpert = await service.getById('case-1', { userId: 'expert-1', role: Role.EXPERT });
+      expect(forExpert).toHaveProperty('farmerContact', { name: 'Ravi', mobileNumber: '9000000001', userCode: 'HHC-0001' });
+      const forFarmer = await service.getById('case-1', { userId: 'farmer-1', role: Role.FARMER });
+      expect(forFarmer).not.toHaveProperty('farmerContact');
     });
 
     it('refuses an unrelated farmer', async () => {

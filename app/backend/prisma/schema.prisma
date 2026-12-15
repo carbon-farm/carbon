@@ -154,6 +154,7 @@ model User {
   auditLogs                 AuditLog[]             @relation("AuditActor")
   verifiedExperts           ExpertProfile[]        @relation("CredentialVerifier")
   casesAsFarmer             Case[]                 @relation("CaseFarmer")
+  productBookings           ProductBooking[]
   casesAsExpert             Case[]                 @relation("CaseExpert")
   articlesAuthored          KnowledgeArticle[]     @relation("KnowledgeAuthor")
   articlesReviewed          KnowledgeArticle[]     @relation("KnowledgeReviewer")
@@ -195,6 +196,7 @@ enum CaseEventKind {
   DISPUTED
   CONFIRMED
   PRACTICE_DONE
+  EXPERT_VOICE
 }
 
 model CaseEvent {
@@ -204,6 +206,8 @@ model CaseEvent {
   kind      CaseEventKind
   actorId   String?
   text      String?
+  // A recorded voice message from the expert (EXPERT_VOICE): the address of the audio file.
+  mediaUrl  String?
   createdAt DateTime      @default(now())
 
   @@index([caseId, createdAt])
@@ -719,9 +723,12 @@ model Product {
   vendorId      String? // null = platform/owner-sold
   vendor        VendorProfile?         @relation(fields: [vendorId], references: [id])
   isActive      Boolean                @default(true)
+  // A booking-type product (e.g. a GLT visit): the member first tells us about their crop.
+  requiresBookingDetails Boolean       @default(false)
   createdAt     DateTime               @default(now())
   updatedAt     DateTime               @updatedAt
 
+  bookings       ProductBooking[]
   cartItems      CartItem[]
   orderItems     OrderItem[]
   reviews        ProductReview[]
@@ -1116,4 +1123,30 @@ model TesterAccess {
   id        String   @id @default(uuid())
   key       String   @unique
   rotatedAt DateTime @default(now())
+}
+
+enum BookingMode {
+  EXISTING_CROP // a crop is standing: name, age, variety, extent, photos
+  PLANNING // no crop yet, planning one
+}
+
+// A member's booking request for a booking-type product (Product.requiresBookingDetails).
+model ProductBooking {
+  id         String      @id @default(uuid())
+  userId     String
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  mode       BookingMode
+  cropName   String?
+  cropAge    String? // free text: "45 days", "3 months"
+  variety    String?
+  extent     String? // free text: "2 acres"
+  note       String?
+  photoUrls  String[]    @default([])
+  createdAt  DateTime    @default(now())
+
+  @@index([userId])
+  @@index([productId])
+  @@index([createdAt])
 }

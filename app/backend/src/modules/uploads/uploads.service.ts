@@ -18,6 +18,10 @@ const LESSON_CONTENT_MIME_TYPES = [
   'application/pdf',
 ];
 
+const CASE_VOICE_BUCKET = 'case-voice';
+// What phone and desktop browsers produce when they record the microphone.
+const CASE_VOICE_MIME_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/x-m4a', 'audio/aac'];
+
 const SOIL_REPORT_BUCKET = 'soil-reports';
 const SOIL_REPORT_MIME_TYPES = ['application/pdf'];
 
@@ -57,6 +61,30 @@ export class UploadsService {
         'Only JPEG/PNG/WEBP photos or MP4/WEBM/MOV videos are allowed',
         'JPEG/PNG/WEBP ఫోటోలు లేదా MP4/WEBM/MOV వీడియోలు మాత్రమే అనుమతించబడతాయి',
       ),
+    });
+  }
+
+  // A booking form photo (GLT etc.): photos only.
+  async uploadBookingPhoto(bookingId: string, file: Express.Multer.File): Promise<string> {
+    return this.upload({
+      file,
+      bucket: CASE_EVIDENCE_BUCKET,
+      allowedMimeTypes: PRODUCT_IMAGE_MIME_TYPES,
+      pathPrefix: `bookings/${bookingId}`,
+      typeErrorMessage: bi('Only JPEG/PNG/WEBP photos are allowed', 'JPEG/PNG/WEBP ఫోటోలు మాత్రమే అనుమతించబడతాయి'),
+    });
+  }
+
+  // The expert's recorded voice answer.
+  async uploadCaseVoice(caseId: string, file: Express.Multer.File): Promise<string> {
+    // Browsers add the codec to the type ("audio/webm;codecs=opus").
+    if (file) file.mimetype = file.mimetype.split(';')[0].trim();
+    return this.upload({
+      file,
+      bucket: CASE_VOICE_BUCKET,
+      allowedMimeTypes: CASE_VOICE_MIME_TYPES,
+      pathPrefix: `cases/${caseId}`,
+      typeErrorMessage: bi('Only audio recordings are allowed', 'ఆడియో రికార్డింగ్‌లు మాత్రమే అనుమతించబడతాయి'),
     });
   }
 

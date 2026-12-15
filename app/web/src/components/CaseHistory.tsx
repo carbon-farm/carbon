@@ -13,6 +13,7 @@ const LABEL: Record<CaseEvent['kind'], StringKey> = {
   DISPUTED: 'historyDisputed',
   CONFIRMED: 'historyConfirmed',
   PRACTICE_DONE: 'historyPracticeDone',
+  EXPERT_VOICE: 'historyExpertVoice',
 };
 
 // The whole conversation on a case, oldest first: what was reported, every question and reply,
@@ -59,6 +60,7 @@ export function CaseHistory({ caseId, version }: { caseId: string; version?: str
               </small>
             </div>
             {e.text && <p className="timeline-text">{e.text}</p>}
+            {e.mediaUrl && <audio controls preload="none" src={e.mediaUrl} style={{ width: '100%' }} />}
           </li>
         ))}
       </ol>
