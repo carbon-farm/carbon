@@ -89,6 +89,7 @@ export class ProductBookingsService {
       take: 500,
       include: {
         product: { select: { id: true, name: true } },
+        order: { select: { id: true, orderNumber: true } },
         user: { select: { name: true, mobileNumber: true, userCode: true } },
       },
     });

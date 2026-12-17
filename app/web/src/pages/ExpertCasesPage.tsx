@@ -4,7 +4,7 @@ import { useAuth } from '../auth/AuthContext';
 import { ApiError } from '../api/client';
 import { listAssignedCases, type Case } from '../api/cases';
 import { Bi, BiValue, biInline } from '../i18n/Bi';
-import { strings, caseCategoryLabel, caseStatusLabel } from '../i18n/strings';
+import { strings, caseStatusLabel } from '../i18n/strings';
 
 type SortMode = 'priority' | 'newest' | 'oldest' | 'status';
 
@@ -99,7 +99,6 @@ export function ExpertCasesPage() {
         <div className="card">
           {visible.map((c) => {
             const status = caseStatusLabel(c.status, c.closureReason);
-            const category = caseCategoryLabel(c.category.name);
             return (
               <Link to={`/expert/cases/${c.id}`} key={c.id} className="case-item">
                 <div className="top-bar">
@@ -107,7 +106,8 @@ export function ExpertCasesPage() {
                   {c.isPriority && <BiValue value={strings.priorityBadgeLabel} as="span" className="priority-badge" />}
                 </div>
                 <div className="meta">
-                  <BiValue value={category} /> · {c.farmLand.label}
+                  {c.farmLand.label}
+                  {c.farmer ? ` · ${c.farmer.name} · ${c.farmer.userCode}` : ''}
                 </div>
                 <div className="status-line">
                   <BiValue value={status} />

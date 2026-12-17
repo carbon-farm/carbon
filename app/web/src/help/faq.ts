@@ -1055,8 +1055,8 @@ export const FAQS: Faq[] = [
     q: { en: 'How do I start answering cases?', te: 'కేసులకు సమాధానం ఇవ్వడం ఎలా ప్రారంభించాలి?' },
     a: [
       {
-        en: 'Submit your qualifications first; once an administrator verifies you, cases can be assigned to you. Open a case: it shows everything the farmer gave — the parcel’s address, size and location, every crop with its age, the problem, notes and photos. Set the right category (new cases start as Unknown Problem), then answer or ask the farmer for more detail. Closed cases become draft articles you can edit and send for review.',
-        te: 'ముందు మీ అర్హతలను సమర్పించండి; అడ్మినిస్ట్రేటర్ ధృవీకరించిన తర్వాత మీకు కేసులు కేటాయించబడతాయి. కేసు తెరవండి: రైతు ఇచ్చిన అన్నీ — స్థలం చిరునామా, పరిమాణం, ప్రదేశం, ప్రతి పంట దాని వయస్సుతో, సమస్య, గమనికలు, ఫోటోలు — కనిపిస్తాయి. సరైన వర్గాన్ని సెట్ చేయండి (కొత్త కేసులు తెలియని సమస్యగా మొదలవుతాయి), తర్వాత సమాధానం ఇవ్వండి లేదా రైతును మరిన్ని వివరాలు అడగండి. ముగిసిన కేసులు మీరు సవరించి సమీక్షకు పంపగల డ్రాఫ్ట్ వ్యాసాలు అవుతాయి.',
+        en: 'Submit your qualifications first; once an administrator verifies you, cases can be assigned to you. Open a case: it shows everything the farmer gave — the parcel’s address, size and location, every crop with its age, the problem, notes and photos. The farmer’s name, ID and phone number are shown at the top (tap the number to call). Then answer or ask the farmer for more detail. Closed cases become draft articles you can edit and send for review.',
+        te: 'ముందు మీ అర్హతలను సమర్పించండి; అడ్మినిస్ట్రేటర్ ధృవీకరించిన తర్వాత మీకు కేసులు కేటాయించబడతాయి. కేసు తెరవండి: రైతు ఇచ్చిన అన్నీ — స్థలం చిరునామా, పరిమాణం, ప్రదేశం, ప్రతి పంట దాని వయస్సుతో, సమస్య, గమనికలు, ఫోటోలు — కనిపిస్తాయి. పైన రైతు పేరు, ID, ఫోన్ నంబర్ కనిపిస్తాయి (ఫోన్ చేయడానికి నంబర్ నొక్కండి). తర్వాత సమాధానం ఇవ్వండి లేదా రైతును మరిన్ని వివరాలు అడగండి. ముగిసిన కేసులు మీరు సవరించి సమీక్షకు పంపగల డ్రాఫ్ట్ వ్యాసాలు అవుతాయి.',
       },
     ],
     keywords: ['answer case', 'cases', 'qualification', 'credentials', 'article', 'draft', 'కేసు', 'సమాధానం', 'వ్యాసం'],
@@ -1104,8 +1104,8 @@ export const FAQS: Faq[] = [
     q: { en: 'How do I book GLT or a similar service?', te: 'GLT లేదా అలాంటి సేవను ఎలా బుక్ చేయాలి?' },
     a: [
       {
-        en: 'Open the product in the Shop. Booking products show a form instead of Add to cart. If you have a crop now, choose “I have a crop now” and fill the crop name, its age, the variety and the extent, and add photos. If you have no crop yet, choose “No crop yet — I am planning”. Press Send booking request; our team will call you on your registered number.',
-        te: 'షాప్‌లో ఉత్పత్తిని తెరవండి. బుకింగ్ ఉత్పత్తులకు కార్ట్‌లో వేయడానికి బదులు ఒక ఫారం ఉంటుంది. ఇప్పుడు పంట ఉంటే “నా దగ్గర ఇప్పుడు పంట ఉంది” ఎంచుకుని పంట పేరు, వయసు, రకం, విస్తీర్ణం నింపి ఫోటోలు జోడించండి. ఇంకా పంట లేకపోతే “ఇంకా పంట లేదు — ప్రణాళిక వేస్తున్నాను” ఎంచుకోండి. బుకింగ్ అభ్యర్థన పంపండి నొక్కండి; మా బృందం మీ నమోదిత నంబర్‌కు ఫోన్ చేస్తుంది.',
+        en: 'Add the product to your cart like any other. At checkout you will see a box “Your crop details for …”. If you have a crop now, choose “I have a crop now” and fill the crop name, its age, the variety and the extent, and add photos. If you have no crop yet, choose “No crop yet — I am planning”. Then place the order as usual; our team will call you on your registered number.',
+        te: 'ఉత్పత్తిని మిగిలినవాటిలాగే కార్ట్‌లో వేయండి. చెక్‌అవుట్‌లో “… కోసం మీ పంట వివరాలు” పెట్టె కనిపిస్తుంది. ఇప్పుడు పంట ఉంటే “నా దగ్గర ఇప్పుడు పంట ఉంది” ఎంచుకుని పంట పేరు, వయసు, రకం, విస్తీర్ణం నింపి ఫోటోలు జోడించండి. ఇంకా పంట లేకపోతే “ఇంకా పంట లేదు — ప్రణాళిక వేస్తున్నాను” ఎంచుకోండి. తర్వాత మామూలుగా ఆర్డర్ చేయండి; మా బృందం మీ నమోదిత నంబర్‌కు ఫోన్ చేస్తుంది.',
       },
     ],
     keywords: ['glt', 'glt booking', 'book glt', 'booking', 'book a service', 'book service', 'booking form', 'bookings', 'బుకింగ్', 'బుక్ చేయ', 'జిఎల్‌టి'],
@@ -1116,8 +1116,8 @@ export const FAQS: Faq[] = [
     q: { en: 'Where do I see GLT booking requests, and how do I make a product bookable?', te: 'GLT బుకింగ్ అభ్యర్థనలను ఎక్కడ చూడాలి, ఉత్పత్తిని బుక్ చేయదగినదిగా ఎలా చేయాలి?' },
     a: [
       {
-        en: 'Requests are in Shop → Booking requests: search, filter by type and sort by any column; tap the phone number to call the member. To make a product bookable, open it (Shop → Products), tick “Booking product” and save; members then see the crop form instead of Add to cart.',
-        te: 'అభ్యర్థనలు షాప్ → బుకింగ్ అభ్యర్థనలలో ఉంటాయి: వెతకండి, రకం ప్రకారం ఫిల్టర్ చేయండి, ఏ నిలువు వరుసతోనైనా క్రమబద్ధీకరించండి; సభ్యునికి ఫోన్ చేయడానికి నంబర్ నొక్కండి. ఉత్పత్తిని బుక్ చేయదగినదిగా చేయడానికి దానిని తెరిచి (షాప్ → ఉత్పత్తులు) “బుకింగ్ ఉత్పత్తి” టిక్ చేసి సేవ్ చేయండి; అప్పుడు సభ్యులకు కార్ట్‌కు బదులు పంట ఫారం కనిపిస్తుంది.',
+        en: 'Requests are in Shop → Booking requests: search, filter by type and sort by any column; tap the phone number to call the member. To make a product bookable, open it (Shop → Products), tick “Booking product” and save; members are then asked for their crop details at checkout, and each request shows the order number.',
+        te: 'అభ్యర్థనలు షాప్ → బుకింగ్ అభ్యర్థనలలో ఉంటాయి: వెతకండి, రకం ప్రకారం ఫిల్టర్ చేయండి, ఏ నిలువు వరుసతోనైనా క్రమబద్ధీకరించండి; సభ్యునికి ఫోన్ చేయడానికి నంబర్ నొక్కండి. ఉత్పత్తిని బుక్ చేయదగినదిగా చేయడానికి దానిని తెరిచి (షాప్ → ఉత్పత్తులు) “బుకింగ్ ఉత్పత్తి” టిక్ చేసి సేవ్ చేయండి; అప్పుడు సభ్యులను చెక్‌అవుట్‌లో పంట వివరాలు అడుగుతారు, ప్రతి అభ్యర్థనలో ఆర్డర్ నంబర్ కనిపిస్తుంది.',
       },
     ],
     keywords: ['booking requests', 'glt requests', 'bookable', 'booking product', 'make a product bookable', 'బుకింగ్ అభ్యర్థనలు', 'బుకింగ్ ఉత్పత్తి'],
@@ -1141,8 +1141,8 @@ export const FAQS: Faq[] = [
     q: { en: 'What do I do as a moderator?', te: 'మోడరేటర్‌గా నేను ఏం చేయాలి?' },
     a: [
       {
-        en: 'Assign new cases to a verified expert (case queue — tap “Show full details” under a case to see the parcel, crops with age, problem and photos first; set the case category, because new cases start as Unknown Problem), approve, reject or return articles with notes (article review — a rejection needs a reason), build and publish courses (a course needs at least one lesson), and move soil samples through each stage to the report.',
-        te: 'కొత్త కేసులను ధృవీకరించిన నిపుణుడికి కేటాయించండి (కేసు క్యూ — ముందుగా స్థలం, వయస్సుతో పంటలు, సమస్య, ఫోటోలు చూడటానికి కేసు కింద “పూర్తి వివరాలు చూపండి” తాకండి; కొత్త కేసులు తెలియని సమస్యగా మొదలవుతాయి కాబట్టి కేసు వర్గాన్ని సెట్ చేయండి), వ్యాసాలను ఆమోదించండి, తిరస్కరించండి లేదా నోట్స్‌తో తిరిగి పంపండి (వ్యాసాల సమీక్ష — తిరస్కరణకు కారణం అవసరం), కోర్సులను తయారు చేసి ప్రచురించండి (కోర్సుకు కనీసం ఒక పాఠం కావాలి), నేల నమూనాలను ప్రతి దశ ద్వారా నివేదిక వరకు తరలించండి.',
+        en: 'Assign new cases to a verified expert (case queue — tap “Show full details” under a case to see the parcel, crops with age, problem and photos first), approve, reject or return articles with notes (article review — a rejection needs a reason), build and publish courses (a course needs at least one lesson), and move soil samples through each stage to the report.',
+        te: 'కొత్త కేసులను ధృవీకరించిన నిపుణుడికి కేటాయించండి (కేసు క్యూ — ముందుగా స్థలం, వయస్సుతో పంటలు, సమస్య, ఫోటోలు చూడటానికి కేసు కింద “పూర్తి వివరాలు చూపండి” తాకండి), వ్యాసాలను ఆమోదించండి, తిరస్కరించండి లేదా నోట్స్‌తో తిరిగి పంపండి (వ్యాసాల సమీక్ష — తిరస్కరణకు కారణం అవసరం), కోర్సులను తయారు చేసి ప్రచురించండి (కోర్సుకు కనీసం ఒక పాఠం కావాలి), నేల నమూనాలను ప్రతి దశ ద్వారా నివేదిక వరకు తరలించండి.',
       },
     ],
     keywords: ['moderator', 'assign case', 'review article', 'publish course', 'soil queue', 'queue', 'మోడరేటర్', 'క్యూ'],

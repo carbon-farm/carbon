@@ -8,6 +8,9 @@ import { createAddress, listAddresses, type Address, type AddressInput } from '.
 import { checkout, getCart, type Cart } from '../api/marketplace';
 import { AddressBlock } from '../components/AddressBlock';
 import { AddressForm } from '../components/AddressForm';
+import { BookingDetails, bookingDraftComplete, emptyBookingDraft, type BookingDraft } from '../components/BookingDetails';
+import { uploadBookingPhoto } from '../api/bookings';
+import { shrinkImage } from '../lib/image';
 import { Bi, BiValue } from '../i18n/Bi';
 import { strings } from '../i18n/strings';
 
@@ -28,6 +31,9 @@ export function CheckoutPage() {
   const [loading, setLoading] = useState(true);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // crop details for booking products (GLT) in the cart, by product
+  const [drafts, setDrafts] = useState<Record<string, BookingDraft>>({});
+  const draftOf = (productId: string) => drafts[productId] ?? emptyBookingDraft();
 
   useEffect(() => {
     if (!session) return;
@@ -70,7 +76,28 @@ export function CheckoutPage() {
     setPlacing(true);
     setError(null);
     try {
-      const order = await checkout(session.accessToken, { addressId, paymentMethod });
+      const bookingItems = cart?.items.filter((i) => i.product.requiresBookingDetails) ?? [];
+      const bookings = bookingItems.map((i) => {
+        const d = draftOf(i.productId);
+        const existing = d.mode === 'EXISTING_CROP';
+        return {
+          productId: i.productId,
+          mode: d.mode,
+          ...(existing ? { cropName: d.cropName.trim(), cropAge: d.cropAge.trim(), variety: d.variety.trim(), extent: d.extent.trim() } : {}),
+          ...(d.note.trim() ? { note: d.note.trim() } : {}),
+        };
+      });
+      const order = await checkout(session.accessToken, { addressId, paymentMethod, ...(bookings.length ? { bookings } : {}) });
+      // the order is placed; a photo that fails to upload must not undo it
+      for (const saved of order.bookings ?? []) {
+        for (const f of draftOf(saved.productId).files) {
+          try {
+            await uploadBookingPhoto(session.accessToken, saved.id, await shrinkImage(f));
+          } catch {
+            // ignored on purpose
+          }
+        }
+      }
       // replace: Back from the order should not land on a checkout whose cart has just emptied.
       navigate(`/marketplace/orders/${order.id}`, { replace: true });
     } catch (err) {
@@ -81,6 +108,8 @@ export function CheckoutPage() {
   }
 
   const locked = applies && !unlocked;
+  const bookingItems = cart?.items.filter((i) => i.product.requiresBookingDetails) ?? [];
+  const bookingsReady = bookingItems.every((i) => bookingDraftComplete(draftOf(i.productId)));
 
   return (
     <>
@@ -147,6 +176,16 @@ export function CheckoutPage() {
               )}
             </div>
 
+            {bookingItems.map((item) => (
+              <div className="card" key={item.productId}>
+                <h2>
+                  <Bi id="bookingCheckoutHeading" as="span" /> {item.product.name}
+                </h2>
+                <BookingDetails draft={draftOf(item.productId)} onChange={(d) => setDrafts((prev) => ({ ...prev, [item.productId]: d }))} />
+                <BiValue value={strings.bookingHint} as="p" className="hint" />
+              </div>
+            ))}
+
             <div className="card">
               <Bi id="paymentMethodHeading" as="h2" />
               <div className="option-list" role="radiogroup">
@@ -180,10 +219,11 @@ export function CheckoutPage() {
                 <BiValue value={strings.cartTotalLabel} />
                 <span>₹{cart.total.toFixed(2)}</span>
               </div>
-              <button type="button" onClick={handlePlaceOrder} disabled={placing || !addressId || adding}>
+              <button type="button" onClick={handlePlaceOrder} disabled={placing || !addressId || adding || !bookingsReady}>
                 {placing ? <BiValue value={strings.placingOrder} /> : <Bi id="placeOrderButton" />}
               </button>
               {!addressId && <BiValue value={strings.chooseAddressHint} as="p" className="hint" />}
+              {!bookingsReady && <BiValue value={strings.bookingCheckoutNeeded} as="p" className="hint" />}
             </div>
           </div>
         </div>

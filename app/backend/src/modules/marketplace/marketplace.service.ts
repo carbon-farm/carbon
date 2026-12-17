@@ -550,7 +550,7 @@ export class MarketplaceService {
 
   // ---------- Orders ----------
 
-  async checkout(userId: string, role: Role, dto: CheckoutDto): Promise<Order> {
+  async checkout(userId: string, role: Role, dto: CheckoutDto): Promise<Order & { bookings: { id: string; productId: string }[] }> {
     await this.assertMembershipForCheckout(userId, role);
     const cart = await this.prisma.cartItem.findMany({
       where: { userId },
@@ -569,6 +569,17 @@ export class MarketplaceService {
       if (item.quantity > item.product.stockQuantity) {
         throw new BadRequestException(
           bi(`Not enough stock for "${item.product.name}"`, `"${item.product.name}"కు తగినంత స్టాక్ లేదు`),
+        );
+      }
+    }
+
+    // Booking products (GLT): the member must say what crop it is for, or that they are planning.
+    const detailsFor = new Map((dto.bookings ?? []).map((b) => [b.productId, b]));
+    const bookingLines = cart.filter((item) => item.product.requiresBookingDetails);
+    for (const item of bookingLines) {
+      if (!detailsFor.has(item.productId)) {
+        throw new BadRequestException(
+          bi(`Tell us about your crop for "${item.product.name}" before placing the order`, `ఆర్డర్ చేసే ముందు "${item.product.name}" కోసం మీ పంట వివరాలు చెప్పండి`),
         );
       }
     }
@@ -648,8 +659,28 @@ export class MarketplaceService {
           actorId: userId,
         });
       }
+      const bookings: { id: string; productId: string }[] = [];
+      for (const item of bookingLines) {
+        const b = detailsFor.get(item.productId)!;
+        const existing = b.mode === 'EXISTING_CROP';
+        const saved = await tx.productBooking.create({
+          data: {
+            userId,
+            productId: item.productId,
+            orderId: created.id,
+            mode: b.mode,
+            cropName: existing ? b.cropName?.trim() : null,
+            cropAge: existing ? b.cropAge?.trim() : null,
+            variety: existing ? b.variety?.trim() : null,
+            extent: existing ? b.extent?.trim() : null,
+            note: b.note?.trim() || null,
+          },
+          select: { id: true },
+        });
+        bookings.push({ id: saved.id, productId: item.productId });
+      }
       await tx.cartItem.deleteMany({ where: { userId } });
-      return created;
+      return Object.assign(created, { bookings });
     }, TX_OPTIONS);
     });
 

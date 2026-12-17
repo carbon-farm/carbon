@@ -1,4 +1,3 @@
-import { BookingForm } from '../components/BookingForm';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
@@ -160,10 +159,9 @@ export function ProductDetailPage() {
               </div>
             </div>
             <div className="meta">{product.vendor?.businessName ?? strings.platformSoldOption.en}</div>
+            {product.requiresBookingDetails && <BiValue value={strings.bookingProductHint} as="p" className="hint" />}
 
-            {!canShop ? null : product.requiresBookingDetails ? (
-              <BookingForm productId={product.id} />
-            ) : product.stockQuantity === 0 ? (
+            {!canShop ? null : product.stockQuantity === 0 ? (
               <>
                 <BiValue value={strings.outOfStockNotice} as="p" className="hint" />
                 {session?.role === 'MEMBER' && <StockWatchButton productId={product.id} />}

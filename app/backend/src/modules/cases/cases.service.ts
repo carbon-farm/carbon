@@ -627,7 +627,7 @@ export class CasesService {
     return this.prisma.case.findMany({
       where: { assignedExpertId: expertId, status: { notIn: [CaseStatus.CLOSED] } },
       orderBy: [{ isPriority: 'desc' }, { submittedAt: 'asc' }],
-      include: { category: true, farmLand: true, crop: true },
+      include: { category: true, farmLand: true, crop: true, farmer: { select: { name: true, mobileNumber: true, userCode: true } } },
     });
   }
 
@@ -636,7 +636,7 @@ export class CasesService {
     return this.prisma.case.findMany({
       where: { status: { in: [CaseStatus.SUBMITTED, CaseStatus.UNDER_REVIEW] } },
       orderBy: [{ isPriority: 'desc' }, { submittedAt: 'asc' }],
-      include: { category: true, farmLand: true, crop: true },
+      include: { category: true, farmLand: true, crop: true, farmer: { select: { name: true, mobileNumber: true, userCode: true } } },
     });
   }
 

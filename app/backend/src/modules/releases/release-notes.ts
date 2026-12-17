@@ -66,4 +66,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     ),
     linkPath: '/admin/bookings',
   },
+  {
+    id: '2026-12-17-glt-at-checkout-no-category',
+    title: bi('Update: GLT crop details at checkout, farmer details for moderators, category field removed', 'అప్‌డేట్: చెక్‌అవుట్‌లో GLT పంట వివరాలు, మోడరేటర్లకు రైతు వివరాలు, వర్గం ఫీల్డ్ తొలగింపు'),
+    body: bi(
+      'A booking product such as GLT now goes into the cart like any product; at checkout the member fills the crop details (name, age, variety, extent, photos — or "no crop yet, planning") and the order cannot be placed without them. Shop → Booking requests now shows the order number of each request. The moderator queue and the expert\'s case list show the farmer name, ID and a tap-to-call number, and the queue has a search box. The Category choice is removed from the moderator queue, the expert case page, the farmer\'s case list and the case details (the case still keeps its internal category).',
+      'GLT వంటి బుకింగ్ ఉత్పత్తి ఇప్పుడు ఇతర ఉత్పత్తుల్లాగే కార్ట్‌లోకి వెళ్తుంది; చెక్‌అవుట్‌లో సభ్యులు పంట వివరాలు (పేరు, వయసు, రకం, విస్తీర్ణం, ఫోటోలు — లేదా "ఇంకా పంట లేదు, ప్రణాళిక") నింపాలి, అవి లేకుండా ఆర్డర్ చేయలేరు. షాప్ → బుకింగ్ అభ్యర్థనలలో ప్రతి అభ్యర్థన ఆర్డర్ నంబర్ ఇప్పుడు కనిపిస్తుంది. మోడరేటర్ క్యూ, నిపుణుల కేసు జాబితాలో రైతు పేరు, ID, నొక్కి ఫోన్ చేసే నంబర్ కనిపిస్తాయి, క్యూలో వెతుకు పెట్టె ఉంది. వర్గం ఎంపిక మోడరేటర్ క్యూ, నిపుణుల కేసు పేజీ, రైతు కేసు జాబితా, కేసు వివరాల నుండి తొలగించబడింది (కేసు అంతర్గత వర్గాన్ని ఉంచుకుంటుంది).',
+    ),
+    linkPath: '/admin/bookings',
+  },
 ];

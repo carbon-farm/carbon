@@ -92,6 +92,7 @@ export function AdminBookingsPage() {
                 <th>{strings.bookingsColPhone.en} / {strings.bookingsColPhone.te}</th>
                 {th('product', strings.bookingsColProduct)}
                 {th('type', strings.bookingsColType)}
+                <th>{strings.bookingsColOrder.en} / {strings.bookingsColOrder.te}</th>
                 <th>{strings.bookingsColCrop.en} / {strings.bookingsColCrop.te}</th>
                 <th>{strings.bookingsColPhotos.en} / {strings.bookingsColPhotos.te}</th>
               </tr>
@@ -106,6 +107,7 @@ export function AdminBookingsPage() {
                   <td>{r.user && <a href={`tel:${r.user.mobileNumber}`}>{r.user.mobileNumber}</a>}</td>
                   <td>{r.product.name}</td>
                   <td>{r.mode === 'EXISTING_CROP' ? strings.bookingModeExisting.en : strings.bookingModePlanning.en}</td>
+                  <td>{r.order ? <Link to={`/marketplace/orders/${r.order.id}`}>{r.order.orderNumber}</Link> : '—'}</td>
                   <td>
                     {r.mode === 'EXISTING_CROP'
                       ? [r.cropName, r.variety, r.cropAge, r.extent].filter(Boolean).join(' · ')

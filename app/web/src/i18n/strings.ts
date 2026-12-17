@@ -308,6 +308,10 @@ const stringsDef = {
   startWorkButton: { en: 'Start work', te: 'పని ప్రారంభించండి' },
   startingWork: { en: 'Starting…', te: 'ప్రారంభిస్తోంది…' },
   // ---- 15/12 tester round: booking products (GLT), expert voice message ----
+  bookingProductHint: { en: 'This is a booking product. Add it to your cart as usual; at checkout you will tell us about your crop (or that you are planning one).', te: 'ఇది బుకింగ్ ఉత్పత్తి. మామూలుగా కార్ట్‌లో వేయండి; చెక్‌అవుట్‌లో మీ పంట వివరాలు (లేదా ప్రణాళిక వేస్తున్నారని) చెప్పండి.' },
+  bookingCheckoutHeading: { en: 'Your crop details for', te: 'దీనికి మీ పంట వివరాలు' },
+  bookingCheckoutNeeded: { en: 'Fill in the crop details above to place the order.', te: 'ఆర్డర్ చేయడానికి పైన పంట వివరాలు నింపండి.' },
+  bookingsColOrder: { en: 'Order', te: 'ఆర్డర్' },
   bookingFormHeading: { en: 'Book this service', te: 'ఈ సేవను బుక్ చేయండి' },
   bookingModeLabel: { en: 'Which describes you?', te: 'మీ పరిస్థితి ఏది?' },
   bookingModeExisting: { en: 'I have a crop now', te: 'నా దగ్గర ఇప్పుడు పంట ఉంది' },

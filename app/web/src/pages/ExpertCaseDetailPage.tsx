@@ -3,7 +3,6 @@ import { CaseHistory } from '../components/CaseHistory';
 import { VoiceInput } from '../components/VoiceInput';
 import { VoiceRecorder } from '../components/VoiceRecorder';
 import { CaseFacts } from '../components/CaseFacts';
-import { CaseCategoryEditor } from '../components/CaseCategoryEditor';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { ApiError } from '../api/client';
@@ -124,7 +123,6 @@ export function ExpertCaseDetailPage() {
             )}
 
             <CaseFacts theCase={theCase} />
-            {theCase.status !== 'CLOSED' && <CaseCategoryEditor theCase={theCase} onChanged={setCase} />}
             {theCase.followUpQuestion && (
               <div>
                 <div className="field-label"><Bi id="followUpQuestionLabel" /></div>

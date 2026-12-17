@@ -7,7 +7,7 @@ import { cropSummary, reportedAt } from '../lib/cropAge';
 import { CaseHistory } from '../components/CaseHistory';
 import { getCase, submitCase, respondToFollowUp, recordPracticeDone, confirmCase, disputeCase, uploadCaseEvidence, removeCaseEvidence, type Case } from '../api/cases';
 import { Bi, BiValue, biInline } from '../i18n/Bi';
-import { strings, caseCategoryLabel, caseStatusLabel } from '../i18n/strings';
+import { strings, caseStatusLabel } from '../i18n/strings';
 import { bilingualInvalidHandler, clearCustomValidity } from '../i18n/validation';
 
 const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp'];
@@ -199,10 +199,6 @@ ${strings.evidenceRemoveConfirm.te}`)) return;
             <div>
               <div className="field-label"><Bi id="parcelLabel" /></div>
               <div>{theCase.farmLand.label}</div>
-            </div>
-            <div>
-              <div className="field-label"><Bi id="categoryLabel" /></div>
-              <div><BiValue value={caseCategoryLabel(theCase.category.name)} /></div>
             </div>
             {(theCase.crop || theCase.cropName) && (
               <div>

@@ -43,6 +43,8 @@ export interface Case {
   relatedCaseId: string | null;
   relatedCase?: { id: string; caseNumber: string | null } | null;
   // Sent only to the assigned expert and staff, never back to the farmer.
+  // Sent in the moderator queue and the expert's list so they can see who to call.
+  farmer?: { name: string; mobileNumber: string; userCode: string };
   farmerContact?: { name: string; mobileNumber: string; userCode: string } | null;
   problemDescription: string;
   evidenceNotes: string | null;

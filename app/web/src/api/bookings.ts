@@ -13,6 +13,7 @@ export interface ProductBooking {
   photoUrls: string[];
   createdAt: string;
   product: { id: string; name: string };
+  order?: { id: string; orderNumber: string } | null;
   user?: { name: string; mobileNumber: string; userCode: string };
 }
 

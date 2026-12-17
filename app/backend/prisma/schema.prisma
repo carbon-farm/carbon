@@ -835,7 +835,8 @@ model Order {
   createdAt              DateTime           @default(now())
   updatedAt              DateTime           @updatedAt
 
-  items OrderItem[]
+  items    OrderItem[]
+  bookings ProductBooking[]
 
   @@index([farmerId])
   @@index([status])
@@ -1144,9 +1145,14 @@ model ProductBooking {
   extent     String? // free text: "2 acres"
   note       String?
   photoUrls  String[]    @default([])
+  // The order this booking was placed with (GLT is ordered like any product; the crop details
+  // are asked at checkout). Null for a booking made on its own.
+  orderId    String?
+  order      Order?      @relation(fields: [orderId], references: [id], onDelete: SetNull)
   createdAt  DateTime    @default(now())
 
   @@index([userId])
+  @@index([orderId])
   @@index([productId])
   @@index([createdAt])
 }

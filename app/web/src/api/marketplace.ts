@@ -1,3 +1,4 @@
+import type { BookingInput } from './bookings';
 import { apiRequest, apiUpload } from './client';
 
 export type OrderStatus = 'PLACED' | 'CONFIRMED' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
@@ -304,8 +305,8 @@ export function removeFromCart(token: string, productId: string) {
 
 // ---------- Orders ----------
 
-export function checkout(token: string, data: { addressId: string; paymentMethod: 'UPI' }) {
-  return apiRequest<Order>('/marketplace/orders/checkout', { method: 'POST', body: data, token });
+export function checkout(token: string, data: { addressId: string; paymentMethod: 'UPI'; bookings?: BookingInput[] }) {
+  return apiRequest<Order & { bookings?: { id: string; productId: string }[] }>('/marketplace/orders/checkout', { method: 'POST', body: data, token });
 }
 
 // ---------- Paying an order by UPI ----------

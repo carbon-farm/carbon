@@ -1,6 +1,6 @@
 import { type Case } from '../api/cases';
 import { Bi, BiValue } from '../i18n/Bi';
-import { strings, caseCategoryLabel } from '../i18n/strings';
+import { strings } from '../i18n/strings';
 import { cropSummary, reportedAt } from '../lib/cropAge';
 
 const isImage = (url: string) => /\.(jpe?g|png|webp)$/i.test(url);
@@ -62,10 +62,6 @@ export function CaseFacts({ theCase }: { theCase: Case }) {
           </ul>
         </div>
       )}
-      <div>
-        <div className="field-label"><Bi id="categoryLabel" /></div>
-        <div><BiValue value={caseCategoryLabel(theCase.category.name)} /></div>
-      </div>
       {cropName && (
         <div>
           <div className="field-label"><Bi id="articleCropField" /></div>

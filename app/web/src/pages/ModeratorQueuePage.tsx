@@ -4,9 +4,8 @@ import { ApiError } from '../api/client';
 import { listQueueCases, startReviewCase, assignCase, type Case } from '../api/cases';
 import { listVerifiedExperts, type VerifiedExpert } from '../api/experts';
 import { Bi, BiValue, biInline } from '../i18n/Bi';
-import { strings, caseCategoryLabel, caseStatusLabel } from '../i18n/strings';
+import { strings, caseStatusLabel } from '../i18n/strings';
 import { CaseFacts } from '../components/CaseFacts';
-import { CaseCategoryEditor } from '../components/CaseCategoryEditor';
 
 type SortMode = 'priority' | 'newest' | 'oldest' | 'status';
 
@@ -18,7 +17,7 @@ export function ModeratorQueuePage() {
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [assignSelection, setAssignSelection] = useState<Record<string, string>>({});
-  const [categoryFilter, setCategoryFilter] = useState('');
+  const [search, setSearch] = useState('');
   const [priorityOnly, setPriorityOnly] = useState(false);
   const [sortMode, setSortMode] = useState<SortMode>('priority');
 
@@ -76,14 +75,14 @@ export function ModeratorQueuePage() {
     }
   }
 
-  const categories = useMemo(
-    () => Array.from(new Map(cases.map((c) => [c.category.id, c.category.name])).entries()),
-    [cases],
-  );
-
   const visible = useMemo(() => {
     let rows = cases;
-    if (categoryFilter) rows = rows.filter((c) => c.category.id === categoryFilter);
+    const q = search.trim().toLowerCase();
+    if (q) {
+      rows = rows.filter((c) =>
+        [c.caseNumber, c.farmer?.name, c.farmer?.mobileNumber, c.farmer?.userCode, c.farmLand.label, c.problemDescription].some((t) => (t ?? '').toLowerCase().includes(q)),
+      );
+    }
     if (priorityOnly) rows = rows.filter((c) => c.isPriority);
     rows = [...rows];
     switch (sortMode) {
@@ -100,7 +99,7 @@ export function ModeratorQueuePage() {
         rows.sort((a, b) => Number(b.isPriority) - Number(a.isPriority) || a.createdAt.localeCompare(b.createdAt));
     }
     return rows;
-  }, [cases, categoryFilter, priorityOnly, sortMode]);
+  }, [cases, search, priorityOnly, sortMode]);
 
   return (
     <>
@@ -114,18 +113,8 @@ export function ModeratorQueuePage() {
       {!loading && cases.length > 0 && (
         <div className="list-toolbar">
           <label>
-            <Bi id="categoryLabel" />
-            <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
-              <option value="">{biInline('allOption')}</option>
-              {categories.map(([id, name]) => {
-                const label = caseCategoryLabel(name);
-                return (
-                  <option key={id} value={id}>
-                    {label.en} / {label.te}
-                  </option>
-                );
-              })}
-            </select>
+            <Bi id="searchPlaceholder" />
+            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={biInline('searchPlaceholder')} />
           </label>
           <label className="checkbox-label">
             <input type="checkbox" checked={priorityOnly} onChange={(e) => setPriorityOnly(e.target.checked)} />
@@ -153,7 +142,6 @@ export function ModeratorQueuePage() {
         <div className="card">
           {visible.map((c) => {
             const status = caseStatusLabel(c.status, c.closureReason);
-            const category = caseCategoryLabel(c.category.name);
             const isBusy = busyId === c.id;
             return (
               <div className="case-item" key={c.id}>
@@ -161,9 +149,12 @@ export function ModeratorQueuePage() {
                   <div className="label">{c.caseNumber ?? c.id.slice(0, 8)}</div>
                   {c.isPriority && <BiValue value={strings.priorityBadgeLabel} as="span" className="priority-badge" />}
                 </div>
-                <div className="meta">
-                  <BiValue value={category} /> · {c.farmLand.label}
-                </div>
+                <div className="meta">{c.farmLand.label}</div>
+                {c.farmer && (
+                  <div>
+                    <strong>{c.farmer.name}</strong> · {c.farmer.userCode} · <a href={`tel:${c.farmer.mobileNumber}`}>{c.farmer.mobileNumber}</a>
+                  </div>
+                )}
                 <div className="status-line">
                   <BiValue value={status} />
                 </div>
@@ -174,8 +165,6 @@ export function ModeratorQueuePage() {
                   </summary>
                   <CaseFacts theCase={c} />
                 </details>
-                <CaseCategoryEditor theCase={c} onChanged={(updated) => setCases((prev) => prev.map((x) => (x.id === updated.id ? updated : x)))} />
-
                 {c.status === 'SUBMITTED' && (
                   <button type="button" onClick={() => handleStartReview(c.id)} disabled={isBusy}>
                     {isBusy ? <BiValue value={strings.reviewing} /> : <Bi id="startReviewButton" />}

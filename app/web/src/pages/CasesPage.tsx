@@ -4,7 +4,7 @@ import { useAuth } from '../auth/AuthContext';
 import { ApiError } from '../api/client';
 import { listMyCases, type Case } from '../api/cases';
 import { Bi, BiValue, biInline } from '../i18n/Bi';
-import { strings, caseCategoryLabel, caseStatusLabel } from '../i18n/strings';
+import { strings, caseStatusLabel } from '../i18n/strings';
 
 type SortMode = 'newest' | 'oldest' | 'priority' | 'status';
 
@@ -14,7 +14,6 @@ export function CasesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('newest');
 
   useEffect(() => {
@@ -32,15 +31,10 @@ export function CasesPage() {
   }, [session, logout]);
 
   const statuses = useMemo(() => Array.from(new Set(cases.map((c) => c.status))), [cases]);
-  const categories = useMemo(
-    () => Array.from(new Map(cases.map((c) => [c.category.id, c.category.name])).entries()),
-    [cases],
-  );
 
   const visible = useMemo(() => {
     let rows = cases;
     if (statusFilter) rows = rows.filter((c) => c.status === statusFilter);
-    if (categoryFilter) rows = rows.filter((c) => c.category.id === categoryFilter);
     rows = [...rows];
     switch (sortMode) {
       case 'oldest':
@@ -56,7 +50,7 @@ export function CasesPage() {
         rows.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     }
     return rows;
-  }, [cases, statusFilter, categoryFilter, sortMode]);
+  }, [cases, statusFilter, sortMode]);
 
   return (
     <>
@@ -91,20 +85,6 @@ export function CasesPage() {
             </select>
           </label>
           <label>
-            <Bi id="categoryLabel" />
-            <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
-              <option value="">{biInline('allOption')}</option>
-              {categories.map(([id, name]) => {
-                const label = caseCategoryLabel(name);
-                return (
-                  <option key={id} value={id}>
-                    {label.en} / {label.te}
-                  </option>
-                );
-              })}
-            </select>
-          </label>
-          <label>
             <Bi id="sortByLabel" />
             <select value={sortMode} onChange={(e) => setSortMode(e.target.value as SortMode)}>
               <option value="newest">{biInline('sortNewestFirst')}</option>
@@ -126,7 +106,6 @@ export function CasesPage() {
         <div className="card">
           {visible.map((c) => {
             const status = caseStatusLabel(c.status, c.closureReason);
-            const category = caseCategoryLabel(c.category.name);
             return (
               <Link to={`/cases/${c.id}`} key={c.id} className="case-item">
                 <div className="top-bar">
@@ -134,7 +113,7 @@ export function CasesPage() {
                   {c.isPriority && <BiValue value={strings.priorityBadgeLabel} as="span" className="priority-badge" />}
                 </div>
                 <div className="meta">
-                  <BiValue value={category} />
+                  {c.farmLand.label}
                 </div>
                 <div className="status-line">
                   <BiValue value={status} />

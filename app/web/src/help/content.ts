@@ -391,8 +391,8 @@ export const HELP_SECTIONS: HelpSection[] = [
     title: { en: 'Reviewing cases, articles, courses and soil samples', te: 'కేసులు, వ్యాసాలు, కోర్సులు, నేల నమూనాల సమీక్ష' },
     body: [
       {
-        en: 'Assign new cases to the right expert (tap “Show full details” under a case to see the parcel, crops with age, problem and photos first, and set the case category — new cases start as Unknown Problem), approve or reject articles (or send them back with notes), build and publish courses, and move soil samples through each stage to the report.',
-        te: 'కొత్త కేసులను సరైన నిపుణుడికి కేటాయించండి (ముందుగా స్థలం, వయస్సుతో పంటలు, సమస్య, ఫోటోలు చూడటానికి కేసు కింద “పూర్తి వివరాలు చూపండి” తాకండి, కేసు వర్గాన్ని సెట్ చేయండి — కొత్త కేసులు తెలియని సమస్యగా మొదలవుతాయి), వ్యాసాలను ఆమోదించండి లేదా తిరస్కరించండి (లేదా నోట్స్‌తో తిరిగి పంపండి), కోర్సులను తయారు చేసి ప్రచురించండి, నేల నమూనాలను ప్రతి దశ ద్వారా నివేదిక వరకు తరలించండి.',
+        en: 'Assign new cases to the right expert (tap “Show full details” under a case to see the parcel, crops with age, problem and photos first, — each case shows the farmer’s name, ID and a tap-to-call number), approve or reject articles (or send them back with notes), build and publish courses, and move soil samples through each stage to the report.',
+        te: 'కొత్త కేసులను సరైన నిపుణుడికి కేటాయించండి (ముందుగా స్థలం, వయస్సుతో పంటలు, సమస్య, ఫోటోలు చూడటానికి కేసు కింద “పూర్తి వివరాలు చూపండి” తాకండి — ప్రతి కేసులో రైతు పేరు, ID, ఫోన్ చేయడానికి నొక్కే నంబర్ ఉంటాయి), వ్యాసాలను ఆమోదించండి లేదా తిరస్కరించండి (లేదా నోట్స్‌తో తిరిగి పంపండి), కోర్సులను తయారు చేసి ప్రచురించండి, నేల నమూనాలను ప్రతి దశ ద్వారా నివేదిక వరకు తరలించండి.',
       },
     ],
   },
