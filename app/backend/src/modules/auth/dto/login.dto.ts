@@ -1,7 +1,8 @@
-import { IsMobilePhone, IsString } from 'class-validator';
+import { NormalizedMobile } from '../../../common/mobile';
+import { IsString } from 'class-validator';
 
 export class LoginDto {
-  @IsMobilePhone('en-IN')
+  @NormalizedMobile()
   mobileNumber!: string;
 
   @IsString()

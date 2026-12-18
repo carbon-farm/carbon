@@ -1,8 +1,9 @@
-import { IsIn, IsMobilePhone, IsOptional, IsString, MinLength } from 'class-validator';
+import { NormalizedMobile } from '../../../common/mobile';
+import { IsIn, IsOptional, IsString, MinLength } from 'class-validator';
 import { Role } from '@prisma/client';
 
 export class RegisterDto {
-  @IsMobilePhone('en-IN')
+  @NormalizedMobile()
   mobileNumber!: string;
 
   @IsString()

@@ -1,3 +1,4 @@
+import { mobileVariants } from '../../common/mobile';
 import {
   ConflictException,
   Injectable,
@@ -70,7 +71,15 @@ export class AuthService {
     }
   }
 
+  // An account made before the 10-digit rule may be stored as +91…, 91… or 0…: use whichever form
+  // is stored, so those members can still sign in. A number nobody has is kept as 10 digits.
+  private async storedMobile(tenDigits: string): Promise<string> {
+    const found = await this.prisma.user.findFirst({ where: { mobileNumber: { in: mobileVariants(tenDigits) } }, select: { mobileNumber: true } });
+    return found?.mobileNumber ?? tenDigits;
+  }
+
   async register(dto: RegisterDto) {
+    dto.mobileNumber = await this.storedMobile(dto.mobileNumber);
     const existing = await this.prisma.user.findUnique({
       where: { mobileNumber: dto.mobileNumber },
     });
@@ -126,6 +135,7 @@ export class AuthService {
   }
 
   async login(dto: LoginDto): Promise<TokenPair & { role: Role; mustChangePassword: boolean }> {
+    dto.mobileNumber = await this.storedMobile(dto.mobileNumber);
     if (this.loginLocked(dto.mobileNumber)) {
       throw new UnauthorizedException(
         bi('Too many wrong attempts — wait 15 minutes and try again', 'చాలా తప్పు ప్రయత్నాలు — 15 నిమిషాలు ఆగి మళ్ళీ ప్రయత్నించండి'),
@@ -166,6 +176,7 @@ export class AuthService {
   );
 
   async requestOtp(dto: RequestOtpDto) {
+    dto.mobileNumber = await this.storedMobile(dto.mobileNumber);
     const user = await this.prisma.user.findUnique({
       where: { mobileNumber: dto.mobileNumber },
     });
@@ -211,6 +222,7 @@ export class AuthService {
   }
 
   async verifyOtp(dto: VerifyOtpDto) {
+    dto.mobileNumber = await this.storedMobile(dto.mobileNumber);
     const record = await this.prisma.otpVerification.findFirst({
       where: {
         mobileNumber: dto.mobileNumber,
@@ -282,6 +294,7 @@ export class AuthService {
   }
 
   async resetPassword(dto: ResetPasswordDto) {
+    dto.mobileNumber = await this.storedMobile(dto.mobileNumber);
     const record = await this.prisma.otpVerification.findFirst({
       where: {
         mobileNumber: dto.mobileNumber,

@@ -75,4 +75,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     ),
     linkPath: '/admin/bookings',
   },
+  {
+    id: '2026-12-18-ten-digit-mobile-and-address-at-payment',
+    title: bi('Update: mobile numbers are exactly 10 digits; postal address asked at the first payment', 'అప్‌డేట్: మొబైల్ నంబర్లు సరిగ్గా 10 అంకెలు; మొదటి చెల్లింపులో తపాలా చిరునామా అడుగుతాము'),
+    body: bi(
+      'Mobile number boxes (log in, create account, forgot password, new staff account) now take exactly 10 digits; +91 or a leading 0 is removed automatically and longer numbers are refused. Existing accounts keep working however their number was saved. A member who has not paid yet and has no postal address is now asked for it above the payment box (optional; it can also be added from the profile page). Aadhaar numbers are still not collected: that needs encryption and a legal basis first.',
+      'మొబైల్ నంబర్ పెట్టెలు (లాగిన్, ఖాతా సృష్టి, పాస్‌వర్డ్ మర్చిపోయారా, కొత్త సిబ్బంది ఖాతా) ఇప్పుడు సరిగ్గా 10 అంకెలు మాత్రమే తీసుకుంటాయి; +91 లేదా మొదటి 0 ఆటోమేటిక్‌గా తొలగిపోతుంది, ఎక్కువ అంకెలు ఉన్న నంబర్లు తిరస్కరించబడతాయి. ఇప్పటికే ఉన్న ఖాతాలు నంబర్ ఎలా సేవ్ అయినా పని చేస్తాయి. ఇంకా చెల్లించని, తపాలా చిరునామా లేని సభ్యులను చెల్లింపు పెట్టె పైన దాన్ని అడుగుతాము (ఐచ్ఛికం; ప్రొఫైల్ పేజీలో కూడా జోడించవచ్చు). ఆధార్ నంబర్లు ఇంకా సేకరించము: దానికి ముందు ఎన్‌క్రిప్షన్, చట్టపరమైన ఆధారం కావాలి.',
+    ),
+    linkPath: '/admin/members',
+  },
 ];

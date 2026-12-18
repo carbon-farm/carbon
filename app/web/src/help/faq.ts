@@ -1087,6 +1087,18 @@ export const FAQS: Faq[] = [
     keywords: ['voice', 'speak answer', 'microphone', 'dictate', 'talk instead of typing', 'voice message', 'speech to text', 'speak my answer', 'instead of typing', 'మైక్రోఫోన్', 'మాట్లాడి', 'వాయిస్', 'టైప్ చేయడానికి బదులు', 'సమాధానాన్ని'],
   },
   {
+    id: 'mobile-ten-digits',
+    audience: 'ALL',
+    q: { en: 'How should I type my mobile number?', te: 'నా మొబైల్ నంబర్‌ను ఎలా టైప్ చేయాలి?' },
+    a: [
+      {
+        en: 'Type the 10 digits only, for example 9876543210. You do not need +91 or a 0 in front; if you paste a number with them they are removed for you. If the number has more or fewer than 10 digits, or does not start with 6, 7, 8 or 9, it is not accepted.',
+        te: 'కేవలం 10 అంకెలు టైప్ చేయండి, ఉదాహరణకు 9876543210. ముందు +91 లేదా 0 అవసరం లేదు; అవి ఉన్న నంబర్‌ను పేస్ట్ చేస్తే అవి తొలగించబడతాయి. నంబర్‌లో 10 కంటే ఎక్కువ లేదా తక్కువ అంకెలు ఉన్నా, 6, 7, 8 లేదా 9తో మొదలుకాకపోయినా అంగీకరించబడదు.',
+      },
+    ],
+    keywords: ['mobile number', 'phone number', '10 digits', 'ten digits', '+91', 'country code', 'login number', 'invalid number', 'how to type my mobile number', 'మొబైల్ నంబర్', 'ఫోన్ నంబర్', '10 అంకెలు'],
+  },
+  {
     id: 'expert-voice-message',
     audience: ['EXPERT'],
     q: { en: 'Can I send the farmer a voice message instead of text?', te: 'రైతుకు టెక్స్ట్‌కు బదులు వాయిస్ సందేశం పంపవచ్చా?' },

@@ -1,3 +1,4 @@
+import { limitMobile } from '../lib/mobile';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
@@ -124,14 +125,16 @@ export function RegisterPage() {
           <Bi id="mobileNumberLabel" />
           <input
             type="tel"
-            inputMode="tel"
+            inputMode="numeric"
             value={mobileNumber}
             onChange={(e) => {
-              setMobileNumber(e.target.value);
+              setMobileNumber(limitMobile(e.target.value));
               clearCustomValidity(e);
             }}
             onInvalid={bilingualInvalidHandler}
-            placeholder="+91 98765 43210"
+            placeholder="98765 43210"
+            pattern="[6-9][0-9]{9}"
+            maxLength={14}
             required
           />
         </label>

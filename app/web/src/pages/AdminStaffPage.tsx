@@ -1,3 +1,4 @@
+import { limitMobile } from '../lib/mobile';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
@@ -138,9 +139,14 @@ export function AdminStaffPage() {
             <input
               name="mobileNumber"
               type="tel"
-              inputMode="tel"
-              placeholder="+91 98765 43210"
-              onChange={clearCustomValidity}
+              inputMode="numeric"
+              placeholder="98765 43210"
+              pattern="[6-9][0-9]{9}"
+              maxLength={14}
+              onChange={(e) => {
+                e.currentTarget.value = limitMobile(e.currentTarget.value);
+                clearCustomValidity(e);
+              }}
               onInvalid={bilingualInvalidHandler}
               required
             />

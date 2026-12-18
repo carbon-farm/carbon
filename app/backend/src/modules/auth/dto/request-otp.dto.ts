@@ -1,8 +1,9 @@
-import { IsEnum, IsMobilePhone } from 'class-validator';
+import { NormalizedMobile } from '../../../common/mobile';
+import { IsEnum } from 'class-validator';
 import { OtpPurpose } from '@prisma/client';
 
 export class RequestOtpDto {
-  @IsMobilePhone('en-IN')
+  @NormalizedMobile()
   mobileNumber!: string;
 
   @IsEnum(OtpPurpose)

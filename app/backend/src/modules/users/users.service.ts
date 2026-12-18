@@ -1,3 +1,4 @@
+import { mobileVariants } from '../../common/mobile';
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { Role } from '@prisma/client';
 import { UnauthorizedException } from '@nestjs/common';
@@ -32,7 +33,7 @@ export class UsersService {
         bi('Members sign themselves up; use /auth/register instead', 'సభ్యులు స్వయంగా నమోదు చేసుకుంటారు; /auth/register ఉపయోగించండి'),
       );
     }
-    const existing = await this.prisma.user.findUnique({ where: { mobileNumber: dto.mobileNumber } });
+    const existing = await this.prisma.user.findFirst({ where: { mobileNumber: { in: mobileVariants(dto.mobileNumber) } } });
     if (existing) {
       throw new ConflictException(bi('Mobile number already registered', 'మొబైల్ నంబర్ ఇప్పటికే నమోదు అయింది'));
     }

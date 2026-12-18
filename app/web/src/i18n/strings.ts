@@ -43,7 +43,7 @@ const stringsDef = {
 
   // Login
   loginTitle: { en: 'Log in', te: 'లాగిన్ అవ్వండి' },
-  mobileNumberLabel: { en: 'Mobile number', te: 'మొబైల్ నంబర్' },
+  mobileNumberLabel: { en: 'Mobile number (10 digits)', te: 'మొబైల్ నంబర్ (10 అంకెలు)' },
   passwordLabel: { en: 'Password', te: 'పాస్‌వర్డ్' },
   loginButton: { en: 'Log in', te: 'లాగిన్' },
   loggingIn: { en: 'Logging in…', te: 'లాగిన్ అవుతోంది…' },
@@ -353,6 +353,7 @@ const stringsDef = {
   voiceNoMic: { en: 'This phone or browser cannot record. Use the written answer instead.', te: 'ఈ ఫోన్ లేదా బ్రౌజర్ రికార్డ్ చేయలేదు. బదులుగా వ్రాసిన సమాధానాన్ని వాడండి.' },
   couldNotSendVoice: { en: 'Could not send the voice message', te: 'వాయిస్ సందేశాన్ని పంపలేకపోయాము' },
   voiceAnswerFallback: { en: 'Voice message — please listen in the case history.', te: 'వాయిస్ సందేశం — దయచేసి కేసు చరిత్రలో వినండి.' },
+  postalAddressAtPaymentHint: { en: 'Before your first payment, please add your full postal address so we can reach you. It is optional, and you can add or change it later from your profile.', te: 'మీ మొదటి చెల్లింపుకు ముందు, మేము మిమ్మల్ని చేరుకోవడానికి మీ పూర్తి తపాలా చిరునామాను జోడించండి. ఇది ఐచ్ఛికం; తర్వాత మీ ప్రొఫైల్‌లో జోడించవచ్చు లేదా మార్చవచ్చు.' },
   introSkip: { en: 'Skip', te: 'దాటవేయి' },
   farmerContactLabel: { en: 'Farmer', te: 'రైతు' },
   farmerContactHint: { en: 'Tap the number to call the farmer. Use it only for this case and keep it private.', te: 'రైతుకు ఫోన్ చేయడానికి నంబర్‌ను నొక్కండి. దీన్ని ఈ కేసు కోసం మాత్రమే వాడండి, గోప్యంగా ఉంచండి.' },

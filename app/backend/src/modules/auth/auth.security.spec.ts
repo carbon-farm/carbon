@@ -9,7 +9,7 @@ import { AuthService } from './auth.service';
 //     tokens for that account — a password-free log in as anyone, the Administrator included.
 describe('AuthService — sign-in hardening', () => {
   let prisma: {
-    user: { findUnique: jest.Mock; update: jest.Mock };
+    user: { findUnique: jest.Mock; findFirst: jest.Mock; update: jest.Mock };
     otpVerification: { create: jest.Mock; findFirst: jest.Mock; update: jest.Mock };
     auditLog: { count: jest.Mock };
     refreshToken: { create: jest.Mock };
@@ -23,7 +23,7 @@ describe('AuthService — sign-in hardening', () => {
 
   beforeEach(() => {
     prisma = {
-      user: { findUnique: jest.fn(), update: jest.fn() },
+      user: { findUnique: jest.fn(), findFirst: jest.fn().mockResolvedValue(null), update: jest.fn() },
       otpVerification: { create: jest.fn().mockResolvedValue({}), findFirst: jest.fn(), update: jest.fn().mockResolvedValue({}) },
       auditLog: { count: jest.fn().mockResolvedValue(0) },
       refreshToken: { create: jest.fn().mockResolvedValue({}) },

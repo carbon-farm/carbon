@@ -1,7 +1,8 @@
-import { IsMobilePhone, IsString, MinLength } from 'class-validator';
+import { NormalizedMobile } from '../../../common/mobile';
+import { IsString, MinLength } from 'class-validator';
 
 export class ResetPasswordDto {
-  @IsMobilePhone('en-IN')
+  @NormalizedMobile()
   mobileNumber!: string;
 
   @IsString()

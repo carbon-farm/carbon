@@ -8,6 +8,8 @@ import { strings, hariharaaSubscriptionStatusLabel } from '../../i18n/strings';
 import { periodText, planTitle } from '../../membership/plans';
 import { bilingualInvalidHandler, clearCustomValidity } from '../../i18n/validation';
 import { TestimonialsGrid } from './TestimonialsGrid';
+import { PostalAddressCard } from '../../components/PostalAddressCard';
+import { getMe } from '../../api/admin';
 import { UpiPaymentCard } from './UpiPaymentCard';
 
 // The customer's Pay page. Flow: see status -> "Pay now" (creates the payment, shows the
@@ -23,6 +25,8 @@ export function HariharaaSubscriptionPage() {
   const [starting, setStarting] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // the member's postal address, asked for once at the first payment (optional)
+  const [postalAddress, setPostalAddress] = useState<string | null>(null);
 
   useEffect(() => {
     if (!session) return;
@@ -39,6 +43,9 @@ export function HariharaaSubscriptionPage() {
         setError(err instanceof ApiError ? err.message : `${strings.couldNotLoadHariharaaSubscription.en} / ${strings.couldNotLoadHariharaaSubscription.te}`);
       })
       .finally(() => setLoading(false));
+    getMe(session.accessToken)
+      .then((me) => setPostalAddress(me.postalAddress ?? ''))
+      .catch(() => setPostalAddress(null));
   }, [session, logout]);
 
   async function handleStart() {
@@ -167,6 +174,13 @@ export function HariharaaSubscriptionPage() {
           </div>
 
           {open && <BiValue value={strings.membershipOpenNotice} as="p" className="hint" />}
+
+          {!isRenewal && !awaiting && !open && postalAddress === '' && (
+            <>
+              <BiValue value={strings.postalAddressAtPaymentHint} as="p" className="hint" />
+              <PostalAddressCard initial="" />
+            </>
+          )}
 
           {awaiting ? (
             <div className="card">

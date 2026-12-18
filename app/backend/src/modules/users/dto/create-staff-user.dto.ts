@@ -1,11 +1,12 @@
-import { IsEnum, IsMobilePhone, IsString, MinLength } from 'class-validator';
+import { IsEnum, IsString, MinLength } from 'class-validator';
+import { NormalizedMobile } from '../../../common/mobile';
 import { Role } from '@prisma/client';
 
 // Only Administration creates non-Farmer accounts in Stage 1 — there is no
 // public self-registration path for Expert, Moderator, Administrator, Vendor,
 // or Support Agent, per Charter Section 8 / Assumption A4.
 export class CreateStaffUserDto {
-  @IsMobilePhone('en-IN')
+  @NormalizedMobile()
   mobileNumber!: string;
 
   @IsString()
