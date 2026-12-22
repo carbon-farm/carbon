@@ -15,7 +15,7 @@ function alreadySeen(): boolean {
   }
 }
 
-// The opening: Sri Matre Namaha with a Ganapathi painting in the middle, a bright sun and moon
+// The opening: OM with a Ganapathi painting in the middle, a bright sun and moon
 // on the white left half, a sun with rays and planets on the black right half; the halves then
 // slide apart to show the app. Drawn in code (no video), shown once per device, with Skip.
 export function OpeningAnimation() {
@@ -39,7 +39,7 @@ export function OpeningAnimation() {
 
   if (!show) return null;
   return (
-    <div className="intro" role="dialog" aria-label="Sri Matre Namaha">
+    <div className="intro" role="dialog" aria-label="OM">
       <div className="intro-half intro-left">
         <div className="intro-sun-l" />
         <div className="intro-moon" />
@@ -81,8 +81,8 @@ export function OpeningAnimation() {
         <div className="intro-medal">
           <img src="/ganapathi.jpg" alt="Ganapathi" />
         </div>
-        <div className="intro-te">శ్రీ మాత్రే నమః</div>
-        <div className="intro-en">Sri Matre Namaha</div>
+        <div className="intro-te">ఓం</div>
+        <div className="intro-en">OM</div>
       </div>
       <button type="button" className="intro-skip" onClick={close}>
         {strings.introSkip.en} / {strings.introSkip.te}

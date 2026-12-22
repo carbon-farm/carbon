@@ -443,18 +443,33 @@ export class CasesService {
   // Expert: a recorded voice message for the farmer, kept on the case history (testers 15/12: "send
   // a voice message like WhatsApp instead of converting it to text"). The expert still answers the
   // case with the Answer button; the farmer hears the recording in the case history.
-  async addExpertVoice(caseId: string, expertId: string, file: Express.Multer.File): Promise<{ mediaUrl: string }> {
+  // A voice message is either extra advice (the case stays with the expert) or, with asQuestion,
+  // a spoken follow-up question: the case then waits for the farmer exactly as a typed one does.
+  async addExpertVoice(caseId: string, expertId: string, file: Express.Multer.File, asQuestion = false): Promise<{ mediaUrl: string }> {
     const existing = await this.getOwnedByExpert(caseId, expertId);
     this.assertStatus(existing, [CaseStatus.EXPERT_WORKING], 'send a voice message on');
     const mediaUrl = await this.uploads.uploadCaseVoice(caseId, file);
     await this.prisma.caseEvent.create({
       data: { caseId, kind: CaseEventKind.EXPERT_VOICE, actorId: expertId, text: null, mediaUrl },
     });
+    if (asQuestion) {
+      const question = bi(
+        'Voice question: please listen to the latest voice message in the case history, then reply.',
+        'వాయిస్ ప్రశ్న: కేసు చరిత్రలోని తాజా వాయిస్ సందేశాన్ని విని, సమాధానం ఇవ్వండి.',
+      );
+      await this.prisma.case.update({
+        where: { id: caseId },
+        data: { status: CaseStatus.WAITING_FARMER, followUpQuestion: question, followUpResponse: null },
+      });
+      await this.recordEvent(caseId, CaseEventKind.FOLLOW_UP_ASKED, expertId, question);
+    }
     await this.audit.log({ actorId: expertId, action: 'case.voice', entityType: 'Case', entityId: caseId });
     await this.notifications.create(
       existing.farmerId,
-      'case.voice',
-      bi('The expert sent you a voice message', 'నిపుణుడు మీకు వాయిస్ సందేశం పంపారు'),
+      asQuestion ? 'case.followup.requested' : 'case.voice',
+      asQuestion
+        ? bi('The expert has a question for you', 'నిపుణుడికి మీ కోసం ఒక ప్రశ్న ఉంది')
+        : bi('The expert sent you a voice message', 'నిపుణుడు మీకు వాయిస్ సందేశం పంపారు'),
       bi(`${existing.caseNumber ?? 'Your case'}: tap to listen`, `${existing.caseNumber ?? 'మీ కేసు'}: వినడానికి నొక్కండి`),
       `/cases/${caseId}`,
     );

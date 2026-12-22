@@ -1,10 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bi, BiValue } from '../i18n/Bi';
-import { strings } from '../i18n/strings';
+import { strings, type StringKey } from '../i18n/strings';
 
 // Records the microphone (not speech-to-text): the audio itself is what gets sent. onRecorded is
 // called with the finished file once the person taps "Send voice message".
-export function VoiceRecorder({ onSend, busy }: { onSend: (file: File) => Promise<void>; busy: boolean }) {
+export function VoiceRecorder({
+  onSend,
+  busy,
+  heading = 'voiceRecordHeading',
+  hint = 'voiceRecordHint',
+  sentNote = 'voiceSent',
+}: {
+  onSend: (file: File) => Promise<void>;
+  busy: boolean;
+  heading?: StringKey;
+  hint?: StringKey;
+  sentNote?: StringKey;
+}) {
   const supported = typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined';
   const [recording, setRecording] = useState(false);
   const [blob, setBlob] = useState<Blob | null>(null);
@@ -60,8 +72,8 @@ export function VoiceRecorder({ onSend, busy }: { onSend: (file: File) => Promis
 
   return (
     <div className="card">
-      <Bi id="voiceRecordHeading" as="h3" />
-      <BiValue value={strings.voiceRecordHint} as="p" className="hint" />
+      <Bi id={heading} as="h3" />
+      <BiValue value={strings[hint] as { en: string; te: string }} as="p" className="hint" />
       {recording ? (
         <>
           <BiValue value={strings.voiceRecording} as="p" />
@@ -82,7 +94,7 @@ export function VoiceRecorder({ onSend, busy }: { onSend: (file: File) => Promis
           )}
         </>
       )}
-      {sent && <BiValue value={strings.voiceSent} as="p" className="hint" />}
+      {sent && <BiValue value={strings[sentNote] as { en: string; te: string }} as="p" className="hint" />}
     </div>
   );
 }

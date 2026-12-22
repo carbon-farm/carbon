@@ -2341,3 +2341,11 @@ button.chip-on {
 .hero .fee-caution { margin: 16px auto 0; max-width: 560px; text-align: left; background: rgba(0, 0, 0, 0.28); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
 .hero .fee-caution p { margin: 6px 0 10px; }
 .hero .fee-caution .checkbox-label { color: #fff; }
+
+/* parcel card: facts and actions as small icon tiles, to cut vertical scrolling */
+.parcel-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 8px 0; }
+.parcel-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding: 8px 6px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 12px; font-size: 14px; overflow-wrap: anywhere; }
+.parcel-icon { font-size: 22px; line-height: 1.2; }
+.parcel-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; margin: 8px 0; }
+.parcel-actions .parcel-action { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 64px; padding: 6px; margin: 0; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 12px; background: transparent; color: inherit; font-size: 13px; text-decoration: none; }
+.parcel-soil summary { cursor: pointer; }

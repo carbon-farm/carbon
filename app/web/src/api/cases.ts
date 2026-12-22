@@ -170,8 +170,8 @@ export function setCaseCategory(token: string, id: string, categoryId: string) {
   return apiRequest<Case>(`/cases/${id}/category`, { method: 'PATCH', body: { categoryId }, token });
 }
 
-export function uploadExpertVoice(token: string, id: string, file: File) {
-  return apiUpload<{ mediaUrl: string }>(`/cases/${id}/voice`, file, token);
+export function uploadExpertVoice(token: string, id: string, file: File, asQuestion = false) {
+  return apiUpload<{ mediaUrl: string }>(`/cases/${id}/voice${asQuestion ? '?asQuestion=true' : ''}`, file, token);
 }
 
 export function uploadCaseEvidence(token: string, id: string, file: File) {

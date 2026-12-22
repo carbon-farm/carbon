@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Patch, Post, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common';
+import { Query, Body, Controller, Get, Param, Patch, Post, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Role } from '@prisma/client';
 import { MAX_FILE_SIZE_BYTES } from '../uploads/uploads.service';
@@ -81,8 +81,13 @@ export class CasesController {
   @Roles(Role.EXPERT)
   @Post(':id/voice')
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX_FILE_SIZE_BYTES } }))
-  uploadVoice(@Param('id') id: string, @UploadedFile() file: Express.Multer.File, @CurrentUser() user: AuthenticatedUser) {
-    return this.casesService.addExpertVoice(id, user.userId, file);
+  uploadVoice(
+    @Param('id') id: string,
+    @UploadedFile() file: Express.Multer.File,
+    @CurrentUser() user: AuthenticatedUser,
+    @Query('asQuestion') asQuestion?: string,
+  ) {
+    return this.casesService.addExpertVoice(id, user.userId, file, asQuestion === 'true');
   }
 
   // POST rather than DELETE: the photo is named in the body, and addresses do not fit a URL path.

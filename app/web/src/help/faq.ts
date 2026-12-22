@@ -1092,8 +1092,8 @@ export const FAQS: Faq[] = [
     q: { en: 'Why do I have to tick the Caution box before creating an account?', te: 'ఖాతా సృష్టించే ముందు గమనిక పెట్టెను ఎందుకు టిక్ చేయాలి?' },
     a: [
       {
-        en: 'The Caution says the fee you pay to OCF is only to receive complete training about farming from Kranthi garu. Please read it and tick the box; the Create an account button works only after that.',
-        te: 'మీరు OCFకి చెల్లించే ఫీజు కేవలం క్రాంతి గారి నుండి వ్యవసాయం గురించి పూర్తి శిక్షణ పొందడం కోసమేనని గమనిక చెబుతుంది. దయచేసి చదివి పెట్టెను టిక్ చేయండి; ఆ తర్వాతే ఖాతా సృష్టించండి బటన్ పనిచేస్తుంది.',
+        en: 'The Caution says the fee you pay to OCF is only to receive complete training about farming from Kranthi garu. Please read it and tick the box; the Send verification code button on the Create account form works only after that.',
+        te: 'మీరు OCFకి చెల్లించే ఫీజు కేవలం క్రాంతి గారి నుండి వ్యవసాయం గురించి పూర్తి శిక్షణ పొందడం కోసమేనని గమనిక చెబుతుంది. దయచేసి చదివి పెట్టెను టిక్ చేయండి; ఆ తర్వాతే ఖాతా సృష్టి ఫారమ్‌లోని ధృవీకరణ కోడ్ పంపండి బటన్ పనిచేస్తుంది.',
       },
     ],
     keywords: ['caution', 'tick box', 'tick the box', 'create an account button', 'fee', 'kranthi garu', 'training fee', 'గమనిక', 'టిక్', 'ఫీజు'],

@@ -1,6 +1,6 @@
 import { cropDetailsPayload, cropSummary, type CropDetail } from '../lib/cropAge';
 import { CropDetailsFields } from './CropDetailsFields';
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { ApiError } from '../api/client';
@@ -10,6 +10,35 @@ import { Bi, BiValue } from '../i18n/Bi';
 import { strings, sampleStatusLabel } from '../i18n/strings';
 import { CropChips } from './CropChips';
 import type { Crop } from '../api/configuration';
+
+// One fact about the parcel: a picture, the value, and what it is in both languages.
+function Tile({ icon, caption, children }: { icon: string; caption?: { en: string; te: string }; children: ReactNode }) {
+  return (
+    <div className="parcel-tile">
+      <span className="parcel-icon" aria-hidden="true">
+        {icon}
+      </span>
+      {children}
+      {caption && (
+        <small className="hint">
+          {caption.en} / {caption.te}
+        </small>
+      )}
+    </div>
+  );
+}
+
+function ActionFace({ icon, text }: { icon: string; text: { en: string; te: string } }) {
+  return (
+    <>
+      <span className="parcel-icon" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="bi-en">{text.en}</span>
+      <span className="bi-te">{text.te}</span>
+    </>
+  );
+}
 
 // One parcel on the dashboard: its details (editable in place), the crops it grows, its soil tests
 // with a one-tap request for another, and Delete.
@@ -117,31 +146,54 @@ export function ParcelCard({
       ) : (
         <>
           <div className="label">{farm.label}</div>
-          <div className="meta">
-            {farm.address} · {farm.landSizeAcres} acres · {farm.primaryCrops.join(', ')}
+          <div className="parcel-tiles">
+            <Tile icon="📏" caption={strings.parcelTileSize}>
+              {farm.landSizeAcres} {strings.parcelTileAcres.en} / {strings.parcelTileAcres.te}
+            </Tile>
+            {farm.primaryCrops.map((name) => {
+              const line = cropSummary(farm, name);
+              return (
+                <Tile icon="🌱" key={name}>
+                  <strong>{name}</strong>
+                  {line && (
+                    <small className="hint">
+                      {line.en} / {line.te}
+                    </small>
+                  )}
+                </Tile>
+              );
+            })}
+            <Tile icon="📍" caption={strings.parcelTileAddress}>
+              {farm.address}
+            </Tile>
+            <Tile icon="📅" caption={strings.parcelTileAdded}>
+              {addedOn}
+            </Tile>
           </div>
-          {farm.primaryCrops.map((name) => {
-            const line = cropSummary(farm, name);
-            return line === null ? null : (
-              <div className="meta" key={name}>
-                {name}: {line.en} / {line.te}
-              </div>
-            );
-          })}
-          <div className="meta">
-            {strings.parcelAddedOn.en.replace('{date}', addedOn)} / {strings.parcelAddedOn.te.replace('{date}', addedOn)}
-          </div>
-          {farm.latitude != null && farm.longitude != null && (
-            <a href={`https://www.google.com/maps?q=${farm.latitude},${farm.longitude}`} target="_blank" rel="noopener noreferrer" className="link-button">
-              {strings.viewOnMapLink.en} / {strings.viewOnMapLink.te}
-            </a>
-          )}
 
-          <div className="parcel-soil">
-            <Bi id="parcelSoilHeading" as="strong" />
-            {mine.length === 0 ? (
-              <BiValue value={strings.parcelNoSoilTests} as="p" className="hint" />
-            ) : (
+          <div className="parcel-actions">
+            {farm.latitude != null && farm.longitude != null && (
+              <a href={`https://www.google.com/maps?q=${farm.latitude},${farm.longitude}`} target="_blank" rel="noopener noreferrer" className="parcel-action">
+                <ActionFace icon="🗺️" text={strings.parcelTileMap} />
+              </a>
+            )}
+            <Link to={`/soil-samples?parcel=${farm.id}`} className="parcel-action" title={`${strings.parcelRequestSoilTest.en} / ${strings.parcelRequestSoilTest.te}`}>
+              <ActionFace icon="🧪" text={strings.parcelTileSoilTest} />
+            </Link>
+            <button type="button" className="parcel-action" onClick={startEdit}>
+              <ActionFace icon="✏️" text={strings.parcelEditButton} />
+            </button>
+            <button type="button" className="parcel-action" onClick={() => onDelete(farm)} disabled={removing}>
+              <ActionFace icon="🗑️" text={strings.parcelDeleteButton} />
+            </button>
+          </div>
+
+          {/* soil tests stay folded away until wanted, to keep the list short */}
+          {mine.length > 0 && (
+            <details className="parcel-soil">
+              <summary>
+                🧪 {strings.parcelSoilHeading.en} / {strings.parcelSoilHeading.te} ({mine.length})
+              </summary>
               <ul className="plain-list">
                 {mine.slice(0, 3).map((s) => {
                   const status = sampleStatusLabel(s.status);
@@ -165,27 +217,13 @@ export function ParcelCard({
                   );
                 })}
               </ul>
-            )}
-            {mine.length > 3 && (
-              <Link to="/soil-samples" className="link-button">
-                <Bi id="parcelAllSoilTests" />
-              </Link>
-            )}
-            <div>
-              <Link to={`/soil-samples?parcel=${farm.id}`} className="link-button">
-                <Bi id="parcelRequestSoilTest" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="button-row">
-            <button type="button" className="secondary" onClick={startEdit}>
-              <Bi id="parcelEditButton" />
-            </button>
-            <button type="button" className="secondary" onClick={() => onDelete(farm)} disabled={removing}>
-              <Bi id="parcelDeleteButton" />
-            </button>
-          </div>
+              {mine.length > 3 && (
+                <Link to="/soil-samples" className="link-button">
+                  <Bi id="parcelAllSoilTests" />
+                </Link>
+              )}
+            </details>
+          )}
         </>
       )}
     </div>

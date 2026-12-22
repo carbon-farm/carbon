@@ -189,6 +189,26 @@ export function ExpertCaseDetailPage() {
 
               <VoiceRecorder
                 busy={busy}
+                heading="voiceQuestionHeading"
+                hint="voiceQuestionHint"
+                sentNote="voiceQuestionSent"
+                onSend={async (file) => {
+                  if (!session || !theCase) return;
+                  setBusy(true);
+                  setError(null);
+                  try {
+                    await uploadExpertVoice(session.accessToken, theCase.id, file, true);
+                    loadCase(); // the case is now waiting for the farmer
+                  } catch (err) {
+                    setError(err instanceof ApiError ? err.message : `${strings.couldNotSendVoice.en} / ${strings.couldNotSendVoice.te}`);
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+              />
+
+              <VoiceRecorder
+                busy={busy}
                 onSend={async (file) => {
                   if (!session || !theCase) return;
                   setBusy(true);

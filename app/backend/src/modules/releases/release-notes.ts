@@ -93,4 +93,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     ),
     linkPath: '/admin/members',
   },
+  {
+    id: '2026-12-22-front-page-parcel-icons-voice-question',
+    title: bi('Update: simpler front page, parcel icons, voice questions from experts', 'అప్‌డేట్: సరళమైన మొదటి పేజీ, పొలం ఐకాన్లు, నిపుణుల వాయిస్ ప్రశ్నలు'),
+    body: bi(
+      'The front page no longer shows the three feature boxes or the Caution tick box; the Caution stays on the Create account form, before the verification code. Farm parcels on the dashboard are now small icon tiles with soil tests folded away. An expert can now ask the farmer a question by voice message. The opening animation shows OM. The "Code from our team (OTP)" box is removed from the payment form.',
+      'మొదటి పేజీలో మూడు ఫీచర్ పెట్టెలు, గమనిక టిక్ బాక్స్ ఇక లేవు; గమనిక ఖాతా సృష్టి ఫారమ్‌లో, ధృవీకరణ కోడ్‌కు ముందు ఉంటుంది. డాష్‌బోర్డ్‌లో పొలాలు ఇప్పుడు చిన్న ఐకాన్ పెట్టెలుగా కనిపిస్తాయి; మట్టి పరీక్షలు మడిచి ఉంటాయి. నిపుణుడు ఇప్పుడు వాయిస్ సందేశంతో రైతును ప్రశ్న అడగవచ్చు. ప్రారంభ యానిమేషన్‌లో ఓం కనిపిస్తుంది. చెల్లింపు ఫారమ్ నుండి "మా బృందం కోడ్ (OTP)" పెట్టె తొలగించబడింది.',
+    ),
+    linkPath: '/admin/members',
+  },
 ];
